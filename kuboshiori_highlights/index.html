@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>久保史緒里｜活動紀錄</title>
+
+    <meta name="description"
+          content="久保史緒里畢業後的主要活動紀錄。">
+
+    <!-- 自動導向當年度頁面 -->
+    <script>
+        const currentYear = new Date().getFullYear();
+
+        const targetUrl = `./${currentYear}/`;
+
+        window.location.replace(targetUrl);
+    </script>
+
+</head>
+
+<body>
+
+    <p>正在前往當年度活動紀錄...</p>
+
+    <p>
+        如果沒有自動跳轉，
+        <a id="manual-link" href="./2026/">
+            請點擊這裡
+        </a>
+    </p>
+
+    <script>
+        document.getElementById("manual-link").href =
+            `./${new Date().getFullYear()}/`;
+    </script>
+
+</body>
+</html>
