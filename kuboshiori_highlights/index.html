@@ -11,13 +11,23 @@
           content="久保史緒里畢業後的主要活動紀錄。">
 
     <!-- 自動導向當年度頁面 -->
-    <script>
-        const currentYear = new Date().getFullYear();
+<script>
+    const currentYear = new Date().getFullYear();
 
-        const targetUrl = `./${currentYear}/`;
+    const availableYears = [
+        2026,
+        2027,
+        2028
+    ];
 
-        window.location.replace(targetUrl);
-    </script>
+    // 當年度存在就導向當年度
+    // 否則導向最新已建立的年度
+    const targetYear = availableYears.includes(currentYear)
+        ? currentYear
+        : Math.max(...availableYears);
+
+    window.location.replace(`./${targetYear}/`);
+</script>
 
 </head>
 
