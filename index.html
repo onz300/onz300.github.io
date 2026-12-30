@@ -1,10 +1,231 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title>Hello</title>
-  </head>
-  <body>
-    <h1>Redirecting...</h1>
-  </body>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onz300 懶人包倉庫</title>
+  <!-- Google Fonts: Noto Serif JP (editorial headings) + Noto Sans TC & JP (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: {
+              900: '#1C1C1C',
+              700: '#3B3A38',
+              500: '#6E6C67',
+              400: '#9A9790',
+              300: '#C4C1B9',
+              200: '#E5E3DD',
+              100: '#F4F3EF',
+              50: '#FAF9F6',
+            },
+            slateaccent: {
+              700: '#4F5D6B',
+              200: '#DCE1E6',
+              100: '#F1F3F5',
+            },
+            sand: {
+              700: '#7D6E59',
+              200: '#E8E0D4',
+              100: '#F6F2EC',
+            },
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', '"Noto Sans TC"', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 6px 24px rgba(28, 28, 28, 0.04)',
+            hover: '0 14px 36px rgba(28, 28, 28, 0.09)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FFFFFF;
+      color: #1C1C1C;
+      font-family: 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* Subtle editorial dot pattern */
+    .dot-pattern-official {
+      background-image: radial-gradient(rgba(28, 28, 28, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Compact banner button transition */
+    .banner-btn {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .banner-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="flex min-h-screen flex-col bg-white text-ink-900 antialiased selection:bg-ink-900 selection:text-white">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 border-b border-ink-200 bg-white/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <!-- SK Brand Mark -->
+        <a
+          href="#"
+          class="flex h-8 w-8 items-center justify-center rounded-sm border border-ink-900 bg-ink-900 font-serif text-[11px] font-medium tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-ink-900 focus:outline-none"
+          aria-label="回到首頁"
+        >
+          SK
+        </a>
+        <div class="leading-tight">
+          <p class="font-serif text-sm font-medium tracking-[0.18em] text-ink-900">Onz300 懶人包倉庫</p>
+          <p class="text-[9px] font-normal tracking-[0.28em] text-ink-400">Onz300 ARCHIVE COLLECTION</p>
+        </div>
+      </div>
+
+      <span class="hidden border-l border-ink-200 pl-3 text-[11px] font-normal tracking-[0.12em] text-ink-500 sm:inline-flex">
+        PORTAL
+      </span>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="animate-view flex-1">
+    <!-- Minimalist Hero Section -->
+    <section class="border-b border-ink-200 bg-ink-50 dot-pattern-official">
+      <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-24">
+        <p class="mb-4 inline-flex items-center gap-2.5 text-[10px] font-medium tracking-[0.34em] text-ink-500">
+          <span class="h-px w-6 bg-ink-300"></span>
+          PORTAL &amp; ARCHIVE
+          <span class="h-px w-6 bg-ink-300"></span>
+        </p>
+
+        <h1 class="font-serif text-2xl font-medium tracking-[0.16em] text-ink-900 sm:text-4xl">
+          Onz300 懶人包倉庫
+        </h1>
+
+        <p class="mx-auto mt-5 max-w-lg text-xs leading-loose tracking-[0.06em] text-ink-500 sm:text-sm">
+          精選整理各項資訊與活動懶人包入口，點選下方按鈕即可前往指定頁面。
+        </p>
+      </div>
+    </section>
+
+    <!-- Compact Banner Buttons Section -->
+    <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+      <div class="mb-6 flex items-center justify-between border-b border-ink-200 pb-3">
+        <h2 class="flex items-center gap-2 font-serif text-xs font-medium tracking-[0.24em] text-ink-700">
+          <span class="h-px w-4 bg-ink-400"></span>
+          LINKS / 懶人包入口
+        </h2>
+        <span id="banner-count" class="text-[10px] tracking-[0.16em] text-ink-400"></span>
+      </div>
+
+      <!-- Banner list populated by JS for easy maintenance -->
+      <div id="banner-list" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-ink-200 bg-ink-50 py-9 text-center">
+    <div class="mx-auto max-w-5xl px-4">
+      <p class="font-serif text-xs font-medium tracking-[0.24em] text-ink-700">Onz300 ARCHIVE</p>
+      <p class="mt-2 text-[11px] tracking-[0.04em] text-ink-400">
+        本網站為粉絲整理之非官方懶人包索引頁面・各項資訊一切以官方發佈為主。
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== CONFIG & SCRIPT ==================== -->
+  <script>
+    // 可直接在此修改或新增橫幅按鈕（支援外部連結或相對路徑）
+    const BANNER_LINKS = [
+      {
+        tag: 'FEATURED',
+        title: '前往【久保史緒里活動紀錄】',
+        subtitle: 'SHIORI KUBO ARCHIVE',
+        url: 'https://onz300.github.io/kuboshiori_highlights/', // ← 修改這裡的網址
+        openInNewTab: false, // 若需另開新分頁請改為 true
+      },
+      /*
+      // 日後如需新增更多橫幅按鈕，取消註解並修改內容即可：
+      {
+        tag: '2027',
+        title: '久保史緒里 2027 活動紀錄',
+        subtitle: '2027 年演出、節目與活動精選整理',
+        url: 'https://onz300.github.io/kuboshiori_highlights/2027/',
+        openInNewTab: false,
+      },
+      */
+    ];
+
+    function renderBanners() {
+      const listEl = document.getElementById('banner-list');
+      const countEl = document.getElementById('banner-count');
+      if (!listEl) return;
+
+      if (countEl) {
+        countEl.textContent = `${String(BANNER_LINKS.length).padStart(2, '0')} ITEMS`;
+      }
+
+      listEl.innerHTML = BANNER_LINKS.map((item) => {
+        const targetAttrs = item.openInNewTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+        return `
+          <a
+            href="${item.url}"
+            ${targetAttrs}
+            class="banner-btn group flex w-full items-center justify-between gap-4 rounded-sm border border-ink-200 bg-white px-5 py-4 shadow-soft hover:border-ink-900 hover:bg-ink-50/70 hover:shadow-hover sm:px-6 sm:py-5"
+          >
+            <div class="min-w-0 flex-1">
+              <div class="mb-1.5 flex items-center gap-2">
+                <span class="inline-block rounded-sm border border-ink-900 bg-ink-900 px-2 py-0.5 text-[9px] font-medium tracking-[0.2em] text-white transition-colors group-hover:bg-white group-hover:text-ink-900">
+                  ${item.tag}
+                </span>
+              </div>
+              <p class="truncate font-serif text-sm font-medium tracking-[0.1em] text-ink-900 sm:text-base">
+                ${item.title}
+              </p>
+              ${item.subtitle ? `
+                <p class="mt-1 truncate text-[11px] tracking-[0.04em] text-ink-500 sm:text-xs">
+                  ${item.subtitle}
+                </p>
+              ` : ''}
+            </div>
+
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-ink-200 bg-ink-50 text-ink-700 transition-colors group-hover:border-ink-900 group-hover:bg-ink-900 group-hover:text-white">
+              <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    renderBanners();
+  </script>
+</body>
 </html>
