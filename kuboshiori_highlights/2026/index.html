@@ -141,15 +141,38 @@
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-40 border-b border-ink-200 bg-white/95 backdrop-blur-sm">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-      <a href="#timeline" id="brand-home" class="group flex items-center gap-3 focus:outline-none">
-        <span class="flex h-8 w-8 items-center justify-center rounded-sm border border-ink-900 bg-ink-900 font-serif text-[11px] font-medium tracking-[0.14em] text-white transition-colors group-hover:bg-white group-hover:text-ink-900">
+      <div class="relative flex items-center gap-3">
+        <!-- SK 年份選單觸發按鈕 -->
+        <button
+          type="button"
+          id="sk-year-trigger"
+          aria-expanded="false"
+          aria-haspopup="true"
+          title="選擇年份"
+          class="flex h-8 w-8 items-center justify-center rounded-sm border border-ink-900 bg-ink-900 font-serif text-[11px] font-medium tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-ink-900 focus:outline-none"
+        >
           SK
-        </span>
-        <div class="leading-tight">
-          <p class="font-serif text-sm font-medium tracking-[0.2em] text-ink-900">久保史緒里活動紀錄</p>
+        </button>
+
+        <!-- 標題區：點擊仍維持返回時間軸頂部 -->
+        <a href="#timeline" id="brand-home" class="group leading-tight focus:outline-none">
+          <p class="font-serif text-sm font-medium tracking-[0.2em] text-ink-900 transition-colors group-hover:text-ink-700">久保史緒里活動紀錄</p>
           <p class="text-[9px] font-normal tracking-[0.28em] text-ink-400">SHIORI KUBO ARCHIVE</p>
+        </a>
+
+        <!-- 下拉式年份選單 -->
+        <div
+          id="year-dropdown"
+          class="hidden absolute left-0 top-full z-50 mt-2.5 w-36 overflow-hidden rounded-sm border border-ink-200 bg-white py-1 shadow-hover"
+        >
+          <p class="border-b border-ink-100 px-3.5 py-1.5 text-[9px] font-medium tracking-[0.24em] text-ink-400">
+            SELECT YEAR
+          </p>
+          <div id="year-dropdown-list">
+            <!-- Populated by JS -->
+          </div>
         </div>
-      </a>
+      </div>
 
       <div class="flex items-center gap-3">
         <span id="item-count-badge" class="hidden border-l border-ink-200 pl-3 text-[11px] font-normal tracking-[0.12em] text-ink-500 sm:inline-flex">
@@ -1862,6 +1885,75 @@
       e.preventDefault();
       showTimelineView(true);
     });
+
+    // ==================== SK 年份下拉選單邏輯 ====================
+    const YEAR_OPTIONS = [
+      { year: '2026', label: '2026 年', url: 'https://onz300.github.io/kuboshiori_highlights/2026/', current: true },
+      { year: '2027', label: '2027 年', url: 'https://onz300.github.io/kuboshiori_highlights/2027/', current: false },
+      // 之後若有其他年份網頁，取消註解並填入網址即可：#timeline
+      // { year: '2025', label: '2025 年', url: 'https://example.com/2025.html', current: false },
+      // { year: '2027', label: '2027 年', url: 'https://example.com/2027.html', current: false },
+    ];
+
+    const skTrigger = document.getElementById('sk-year-trigger');
+    const yearDropdown = document.getElementById('year-dropdown');
+    const yearDropdownList = document.getElementById('year-dropdown-list');
+
+    if (skTrigger && yearDropdown && yearDropdownList) {
+      yearDropdownList.innerHTML = YEAR_OPTIONS.map((opt) => {
+        if (opt.current) {
+          return `
+            <button
+              type="button"
+              data-year="${opt.year}"
+              class="flex w-full items-center justify-between bg-ink-50 px-3.5 py-2 text-left font-serif text-xs font-medium tracking-[0.12em] text-ink-900"
+            >
+              <span>${opt.label}</span>
+              <span class="text-[9px] tracking-[0.1em] text-ink-500">目前</span>
+            </button>
+          `;
+        }
+        return `
+          <a
+            href="${opt.url}"
+            class="flex w-full items-center justify-between px-3.5 py-2 text-left font-serif text-xs font-normal tracking-[0.12em] text-ink-700 transition hover:bg-ink-100 hover:text-ink-900"
+          >
+            <span>${opt.label}</span>
+            <span class="text-[10px] text-ink-400">→</span>
+          </a>
+        `;
+      }).join('');
+
+      const closeYearDropdown = () => {
+        yearDropdown.classList.add('hidden');
+        skTrigger.setAttribute('aria-expanded', 'false');
+      };
+
+      skTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = yearDropdown.classList.contains('hidden');
+        yearDropdown.classList.toggle('hidden', !isHidden);
+        skTrigger.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      yearDropdownList.querySelectorAll('button[data-year]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          closeYearDropdown();
+          showTimelineView(true);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!yearDropdown.contains(e.target) && !skTrigger.contains(e.target)) {
+          closeYearDropdown();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeYearDropdown();
+      });
+    }
+
     document.getElementById('reset-filter-btn').addEventListener('click', () => {
       currentCategory = '全部';
       renderFilters();
