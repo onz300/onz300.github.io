@@ -1,14 +1,1893 @@
-<!DOCTYPE html>
+ㄍ<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 年度專頁</title>
-</head>
-<body>
-    <h1>2026 年度專頁</h1>
-    <p>這裡是 2026 年的網頁內容。</p>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>久保史緒里 — 2026 EVENT ROUNDUP</title>
+  <!-- Google Fonts: Noto Serif JP (editorial headings) + Noto Sans TC & JP (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: {
+              900: '#1C1C1C',
+              700: '#3B3A38',
+              500: '#6E6C67',
+              400: '#9A9790',
+              300: '#C4C1B9',
+              200: '#E5E3DD',
+              100: '#F4F3EF',
+              50: '#FAF9F6',
+            },
+            slateaccent: {
+              700: '#4F5D6B',
+              200: '#DCE1E6',
+              100: '#F1F3F5',
+            },
+            sand: {
+              700: '#7D6E59',
+              200: '#E8E0D4',
+              100: '#F6F2EC',
+            },
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', '"Noto Sans TC"', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 6px 24px rgba(28, 28, 28, 0.04)',
+            hover: '0 14px 36px rgba(28, 28, 28, 0.09)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FFFFFF;
+      color: #1C1C1C;
+      font-family: 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+    }
 
-    <a href="../">返回年度選單</a>
+    body {
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* Official-style crisp hairline vertical timeline line */
+    .timeline-axis {
+      background: linear-gradient(180deg, #E5E3DD 0%, #C4C1B9 20%, #D8D5CD 50%, #C4C1B9 80%, #E5E3DD 100%);
+    }
+
+    /* Animated audio waveform bars (monochrome editorial tone) */
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.32); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      transform-origin: center bottom;
+      animation: wave 1.15s ease-in-out infinite;
+    }
+    .wave-paused .wave-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.35);
+    }
+
+    /* Floating hover card transition */
+    #hover-preview {
+      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    #hover-preview.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    #hover-preview.hidden-state {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+
+    /* Card hover lift */
+    .timeline-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+    }
+    .timeline-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Hide scrollbar for horizontal month nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Fade-in for view switch */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Smooth Ken Burns zoom for YouTube / multi-image preview */
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
+    }
+    .yt-preview-frame {
+      animation: kenBurns 6s ease-out infinite alternate;
+    }
+
+    /* Subtle editorial dot pattern */
+    .dot-pattern-official {
+      background-image: radial-gradient(rgba(28, 28, 28, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-ink-900 antialiased selection:bg-ink-900 selection:text-white">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 border-b border-ink-200 bg-white/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#timeline" id="brand-home" class="group flex items-center gap-3 focus:outline-none">
+        <span class="flex h-8 w-8 items-center justify-center rounded-sm border border-ink-900 bg-ink-900 font-serif text-[11px] font-medium tracking-[0.14em] text-white transition-colors group-hover:bg-white group-hover:text-ink-900">
+          SK
+        </span>
+        <div class="leading-tight">
+          <p class="font-serif text-sm font-medium tracking-[0.2em] text-ink-900">久保史緒里</p>
+          <p class="text-[9px] font-normal tracking-[0.28em] text-ink-400">2026 EVENT ROUNDUP</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <span id="item-count-badge" class="hidden border-l border-ink-200 pl-3 text-[11px] font-normal tracking-[0.12em] text-ink-500 sm:inline-flex">
+          共 35 項活動紀錄
+        </span>
+        <button id="header-back-btn" class="hidden items-center gap-1.5 rounded-sm border border-ink-200 bg-white px-3.5 py-1.5 text-[11px] font-medium tracking-[0.1em] text-ink-700 transition hover:border-ink-900 hover:bg-ink-900 hover:text-white">
+          <span>←</span> 返回時間軸
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN TIMELINE VIEW ==================== -->
+  <main id="timeline-view" class="animate-view">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-ink-200 bg-ink-50">
+      <div class="relative mx-auto max-w-5xl px-4 pb-12 pt-14 text-center sm:px-6 sm:pt-20">
+        <p class="mb-4 inline-flex items-center gap-2.5 text-[10px] font-medium tracking-[0.34em] text-ink-500">
+          <span class="h-px w-6 bg-ink-300"></span>
+          ARCHIVE 2026
+          <span class="h-px w-6 bg-ink-300"></span>
+        </p>
+        <h1 class="font-serif text-2xl font-medium tracking-[0.18em] text-ink-900 sm:text-4xl">
+          久保史緒里
+        </h1>
+        <p class="mt-2 font-serif text-xs font-normal tracking-[0.36em] text-ink-500 sm:text-sm">
+          2026 EVENT ROUNDUP
+        </p>
+        <p class="mx-auto mt-5 max-w-xl text-xs leading-loose tracking-[0.04em] text-ink-500 sm:text-sm">
+          本網頁為2026年久保史緒里在演員・廣播・CM・雜誌・MV等各領域活動的懶人包，更加完整時間軸事件請至<a href="https://washioshihokubo.github.io/kubo-archive/history.html?lang=ja#y2026" target="_blank" rel="noopener noreferrer">《SHIORI KUBO · 時の手帖》</a>查詢。
+        </p>
+
+        <!-- Category Filters -->
+        <div id="category-filters" class="mt-9 flex flex-wrap items-center justify-center gap-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Month Quick Jump Bar -->
+        <div class="mt-7 flex items-center justify-center">
+          <nav id="month-jump-bar" aria-label="月份快速跳轉" class="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto border-y border-ink-200 px-2 py-2">
+            <!-- Populated by JS -->
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Content -->
+    <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+      <div id="timeline-container" class="relative">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-state" class="hidden py-20 text-center">
+        <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-sm border border-ink-200 bg-ink-50 font-serif text-lg text-ink-400">
+          ○
+        </div>
+        <p class="text-sm font-normal tracking-wide text-ink-500">此分類目前沒有活動紀錄</p>
+        <button id="reset-filter-btn" class="mt-5 rounded-sm border border-ink-900 bg-white px-5 py-2 text-xs font-medium tracking-[0.12em] text-ink-900 transition hover:bg-ink-900 hover:text-white">
+          顯示全部活動
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DETAIL PAGE VIEW ==================== -->
+  <main id="detail-view" class="hidden min-h-[calc(100vh-140px)] bg-white">
+    <!-- Populated dynamically by JS -->
+  </main>
+
+  <!-- ==================== FLOATING HOVER PREVIEW (DESKTOP) ==================== -->
+  <aside id="hover-preview" aria-hidden="true" class="hidden-state fixed z-50 hidden w-[320px] overflow-hidden rounded-sm border border-ink-200 bg-white shadow-hover lg:block">
+    <!-- Populated dynamically on hover -->
+  </aside>
+
+  <!-- ==================== MOBILE PEEK MODAL / BOTTOM SHEET ==================== -->
+  <div id="mobile-peek-backdrop" class="fixed inset-0 z-50 hidden bg-ink-900/30 backdrop-blur-[2px] lg:hidden">
+    <div id="mobile-peek-sheet" class="absolute bottom-0 left-0 right-0 max-h-[82vh] overflow-y-auto rounded-t-xl border-t border-ink-200 bg-white p-5 shadow-2xl">
+      <!-- Populated dynamically on mobile preview tap -->
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-ink-200 bg-ink-50 py-10 text-center">
+    <div class="mx-auto max-w-5xl px-4">
+      <p class="font-serif text-xs font-medium tracking-[0.26em] text-ink-700">久保史緒里 2026 EVENT ROUNDUP</p>
+      <p class="mt-2 text-[11px] tracking-[0.04em] text-ink-400">
+        本網站為粉絲整理之非官方2026年活動精選檔案頁面・作品及活動等各項名稱有所簡化，正式名稱一切以官方發佈為主。
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== DATA & INTERACTION SCRIPT ==================== -->
+  <script>
+    // Complete 2026 Timeline Data (All 35+ exact items with verbatim Japanese titles & official URLs)
+    const TIMELINE_DATA = [
+      // now latest id = 41
+      // 1月
+      {
+        id: 1, month: 1, monthLabel: '1月',
+        category: '廣播・聲音', type: 'audio',
+        platform: 'NHK-FM',
+        title: 'オーディオドラマ　NHK-FM  あんぱんスピンオフ「さいごのうた」',
+        summary: '於 NHK-FM 播出的廣播劇特別篇，以聲音演出細膩呈現故事裡的情感層次與餘韻。',
+        detailNote: '本作屬於 NHK-FM 廣播劇企劃《あんぱん》衍生篇章「さいごのうた」。透過純粹的聲音表演與環境音效，展現與影像作品截然不同的戲劇張力，讓聽眾能在靜謐的氛圍中感受角色內心的波動。',
+        links: [{ label: 'NHK 節目頁面', url: 'https://www.nhk.jp/p/rs/8N5L5367PM/episode/re/998NX7V74L/' }],
+        bgImage: 'https://img.nhk.jp/static/assets/images/radioepisode/re/998NX7V74L/998NX7V74L-eyecatch_8b68dc2f83a8f0f7d891c18bf7047dc2.jpg',
+        audioUrl: 'https://drive.google.com/file/d/1M1Utskhxpfsp3nL0-XynSIqqIIAPfmut/view?usp=sharing',
+        theme: 'blue'
+      },
+      {
+        id: 2, month: 1, monthLabel: '1月',
+        category: 'YouTube・MV', type: 'video',
+        platform: 'YouTube「出版区」',
+        title: 'YouTube　チャンネル「出版区」　前編．本屋でのお買い物に密着！【本ツイ！#147】',
+        summary: '貼身記錄在書店挑選書籍的前篇企劃，分享日常閱讀偏好與對文字世界的熱愛。',
+        detailNote: 'YouTube 頻道「出版区」人氣企劃【本ツイ！】第 147 回前篇。鏡頭跟隨走訪書店，自然流露選書時的專注神情與私下的閱讀品味，並聊聊書籍如何陪伴自己的日常與演員工作。',
+        links: [{ label: 'YouTube 觀看（前編）', url: 'https://youtu.be/n2v5G9VbkO8?si=hR6uRNTkOcAwO9AO' }],
+        theme: 'yellow'
+      },
+      {
+        id: 3, month: 1, monthLabel: '1月',
+        category: '廣播・聲音', type: 'audio',
+        platform: 'tbcテレビ【東北放送】',
+        title: 'ナレーション　tbcテレビ【東北放送】「サンドのこれが東北魂だ」',
+        summary: '為家鄉東北放送特別節目擔任旁白，以溫柔澄澈的嗓音傳遞東北在地故事與魅力。',
+        detailNote: '擔任 tbc テレビ（東北放送）節目《サンドのこれが東北魂だ》的旁白演出。以貼近人心的語氣與穩定節奏，串聯節目中介紹的東北風土人情與溫暖瞬間。',
+        links: [{ label: 'tbc 公式 X 公告', url: 'https://x.com/tbctv_pr/status/2012042130873565372?s=20' }],
+        bgImage: 'https://www.tbc-sendai.co.jp/wp-content/uploads/2025/12/jnn9_2026_mv_pc.svg',
+        theme: 'blue'
+      },
+      {
+        id: 4, month: 1, monthLabel: '1月',
+        category: '雜誌・專訪', type: 'print',
+        platform: '幻冬舎「小説幻冬」',
+        title: '雑誌　幻冬舎「小説幻冬 2026年2月号」インタビュー',
+        summary: '登上幻冬舎文藝雜誌《小説幻冬 2026年2月号》接受專訪，暢談創作與心境轉折。',
+        detailNote: '收錄於幻冬舎出版《小説幻冬 2026年2月号》的訪談內容。從文學與文字表達的視角出發，回顧近期的活動體悟，展現知性而坦率的個人魅力。',
+        links: [{ label: '幻冬舎 書籍詳情', url: 'https://www.gentosha.co.jp/book/detail/4912049570269/' }],
+        bgImage: 'https://img.gentosha.co.jp/_cover_/4912049570269.jpg?p=book-sd&v=00',
+        theme: 'yellow'
+      },
+      {
+        id: 5, month: 1, monthLabel: '1月',
+        category: 'YouTube・MV', type: 'video',
+        platform: 'YouTube「出版区」',
+        title: 'YouTube　チャンネル「出版区」　後編．エッセイ『LOST LETTER』／久保史緒里  インタビュー',
+        summary: '延續前篇書店散策的後篇專訪，深入聊聊隨筆集『LOST LETTER』背後的創作故事。',
+        detailNote: 'YouTube 頻道「出版区」後篇企劃，圍繞隨筆作品『LOST LETTER』展開深度對談。透過輕鬆真誠的對話，讓觀眾更貼近書中記錄的思緒與文字溫度。',
+        links: [{ label: 'YouTube 觀看（後編）', url: 'https://youtu.be/uujdeCT348E?si=3A-kfYNdH2vPL8eT' }],
+        theme: 'blue'
+      },
+      {
+        id: 39, month: 1, monthLabel: '1月',
+        category: '公告', type: 'print',
+        platform: '久保史緒里公式',
+        title: '久保史緒里 公式網站、公式X帳號開通',
+        summary: '久保史緒里的公式網站以及公式X帳號正式上線了！',
+        detailNote: '從乃木坂46畢業，目前作為乃木坂46合同会社旗下藝人活動的久保史緒里的最新消息、活動資訊、媒體演出、媒體露面及日程安排，都會在公式網站以及公式X帳號中定期更新。另外，久保史緒里的官方個人Instagram也會不定時發送貼文或限時動態，請大家務必多多關注！',
+        links: [
+          { label: '公式網站', url: 'https://shiorikubo.com/' },
+          { label: '公式X', url: 'https://x.com/kubo_staff' } ,
+          { label: '個人Instagram', url: 'https://www.instagram.com/kubo.shiori.official/' }],
+        bgImage: 'https://shiorikubo.com/images/36/78a/c140264229840c076efd2751e9d50.jpg',
+        theme: 'blue'
+      },
+
+      // 2月
+      {
+        id: 7, month: 2, monthLabel: '2月',
+        category: '綜藝・活動', type: 'video',
+        platform: 'フジテレビ',
+        title: 'バラエティ　フジテレビ「かのサンド」　ゲスト',
+        summary: '作客富士電視台綜藝節目《かのサンド》，展現輕鬆活潑與充滿幽默感的綜藝互動。',
+        detailNote: '以嘉賓身分參與富士電視台節目《かのサンド》錄影。與主持人之間自然默契的對話，讓觀眾看見作品演出之外最真實可愛的一面。',
+        links: [{ label: '節目公式 X 貼文', url: 'https://x.com/Sunday10ji/status/2017771632316846184?s=20' }],
+        bgImage: 'https://pbs.twimg.com/media/G_4y8GpbUAAt1XD?format=jpg',
+        theme: 'blue'
+      },
+      {
+        id: 6, month: 2, monthLabel: '2月',
+        category: '戲劇・電影', type: 'video',
+        platform: '電影',
+        title: '映画《ほどなく、お別れです》',
+        summary: '參與演出電影《ほどなく、お別れです》，在大銀幕上描繪人與人之間溫柔的道別與牽絆。',
+        detailNote: '於2026年2月6日上映的電影作品《ほどなく、お別れです》中，飾演長野家的長女・長野玲奈。在細膩沉穩的敘事步調中，展現演員面對情感重量時的層次與銀幕存在感。',
+        links: [{ label: '電影官方網站', url: 'https://hodonaku-movie.toho.co.jp/' }],
+        previewVideoUrl: 'https://youtu.be/lMo4x4JZ4rk?si=qGpHTcbEwdNNYx7h',
+        bgImage: '',
+        theme: 'yellow'
+      },
+      {
+        id: 36, month: 2, monthLabel: '2月',
+        category: '雜誌・專訪', type: 'print',
+        platform: '雑誌',
+        title: '雑誌　「ダ・ヴィンチ 2026年3月号」インタビュー',
+        summary: '在《ダ・ヴィンチ》中，久保史緒里圍繞著作品《LOST LETTER》受訪，談及從乃木坂46畢業後的心境與書寫歷程。',
+        detailNote: '另外在《ダ・ヴィンチ》Web版可以閱讀到轉載自雜誌的訪談內容：「沒什麼隱瞞的事」——從乃木坂46畢業的久保史緒裡，覺得「當時沒能好好說出來」的是什麼？',
+        links: [{ label: 'ダ・ヴィンチWeb', url: 'https://ddnavi.com/article/1327183/a/'}, { label: 'KADOKAWA 書籍詳情', url: 'https://amzn.asia/d/0fwJaKAi'}],
+        bgImage: 'https://ddnavi.com/i/nw/1327183/16199987.jpg?opt=webp&w=1000',
+        theme: 'yellow'
+      },
+      {
+        id: 8, month: 2, monthLabel: '2月',
+        category: '戲劇・電影', type: 'video',
+        platform: '電視劇',
+        title: 'ドラマ《冬のなんかさ、春のなんかね》',
+        summary: '出演導演今泉力哉式美學濃厚的電視劇《冬のなんかさ、春のなんかね》，呈現複雜的細膩情感。',
+        detailNote: '登場數為第６、７、９集。本劇在充滿日常感的台詞與畫面構圖中，透過角色之間的曖昧、拉扯與離別，探討現代人面對親密關係時的逃避與自我剖析，刻畫出貼近現代人生活的微妙心情。',
+        links: [{ label: '日本電視台官網', url: 'https://www.ntv.co.jp/fuyunonankasa/' }],
+        previewInstagramUrl: 'https://www.instagram.com/share/FNi5szosg',
+        bgImage: 'https://www.ntv.co.jp/fuyunonankasa/articles/images/z94ct5me2olq3kyphy6jeeq20vq7oa.jpg',
+        theme: 'yellow'
+      },
+
+      // 3月
+      {
+        id: 9, month: 3, monthLabel: '3月',
+        category: 'CM・廣告', type: 'video',
+        platform: '仙建工業株式会社 TVCM',
+        title: 'CM　仙建工業株式会社TVCM「JOIN！」篇  TYPE-A  TYPE-B',
+        summary: '出演仙建工業株式會社電視廣告「JOIN！」篇（TYPE-A／TYPE-B），散發清新朝氣。',
+        detailNote: '仙建工業株式會社 2026 年 TVCM 系列，分為 TYPE-A 與 TYPE-B 兩支版本。以明亮俐落的影像節奏與真誠笑容，傳達團隊連結與向前邁進的活力。',
+        links: [
+          { label: 'CM TYPE-A', url: 'https://youtu.be/j9H4xzWLl08?si=x_cvBc_LIZK150Ei' },
+          { label: 'CM TYPE-B', url: 'https://youtu.be/PjJE89eCf2o?si=1xzCblBUCi12yYXo' }
+        ],
+        theme: 'blue'
+      },
+      {
+        id: 10, month: 3, monthLabel: '3月',
+        category: 'CM・廣告', type: 'video',
+        platform: '仙台ターミナルビル CM',
+        title: 'CM　仙台ターミナルビル 「新たな一歩篇」',
+        summary: '為仙台車站大樓拍攝形象廣告「新たな一歩篇」，溫柔伴隨旅人與在地居民迎向新起點。',
+        detailNote: '對故鄉宮城及東北地區的深厚情感、想為當地注入活力的理念，與仙台站大樓株式會社（仙台ターミナルビル株式会社）的企業精神不謀而合，獲邀擔任該公司的特別支持者（スペシャルサポーター），同時在充滿春意與啟程氛圍的鏡頭中，展現對故鄉仙台的深厚連結與清新氣質。',
+        links: [{ label: 'YouTube 觀看 CM', url: 'https://youtu.be/hUSai8kOTws?si=oRi4p5wjppUCRs98' }],
+        theme: 'yellow'
+      },
+      {
+        id: 40, month: 3, monthLabel: '3月',
+        category: '廣播・聲音', type: 'audio',
+        platform: 'ニッポン放送',
+        title: 'ニッポン放送「上柳昌彦 あさぼらけ」',
+        summary: '久保史緒里的祝賀留言。',
+        detailNote: '正值《上柳昌彦 あさぼらけ》節目開播10週年，以及主持人上柳昌彦主播迎來麥克風生涯45週年的特別企劃，加上過去擔任廣播主持人遭遇突發狀況時曾受到上柳先生即刻救援，透過語音訊息向這位廣播前輩表達祝賀與感謝。',
+        links: [{ label: '前往收聽', url: 'https://youtu.be/CQEYbOz75rY?si=4TLINNEVBgHfWdfh' }],
+        bgImage: '',
+        theme: 'blue'
+      },
+
+      // 5月
+      {
+        id: 11, month: 5, monthLabel: '5月',
+        category: '綜藝・活動', type: 'stage',
+        platform: '舞台・現場演出',
+        title: 'ライブ　「LIFE! ON STAGE 〜マーベラーに捧げるコント〜」',
+        summary: '登上現場喜劇舞台「LIFE! ON STAGE 〜マーベラーに捧げるコント〜」，展現多變舞台魅力。',
+        detailNote: '現場短劇與舞台演出企劃「LIFE! ON STAGE 〜マーベラーに捧げるコント〜」。結合即時反應與喜劇節奏，在舞台上與觀眾共享充滿笑聲的時光。',
+        links: [{ label: '活動官方網站', url: 'https://life-onstage.jp/' }],
+        previewVideoUrl: 'https://youtu.be/GqiHL15Wr_g?si=qzHVUQyAMFt3a90X',
+        bgImage: '',
+        theme: 'blue'
+      },
+      {
+        id: 12, month: 5, monthLabel: '5月',
+        category: '綜藝・活動', type: 'stage',
+        platform: '東北楽天ゴールデンイーグルス',
+        title: 'イベント　東北楽天ゴールデンイーグルス セレモニアルピッチ',
+        summary: '受邀擔任東北樂天金鷲隊開球儀式嘉賓，回到熟悉的球場以元氣笑容點燃全場氣氛。',
+        detailNote: '在東北樂天金鷲隊主場舉辦的セレモニアルピッチ（開球儀式）活動。這份與家鄉棒球團隊的緣分，也成為 2026 年春季最令人印象深刻的現場畫面之一。',
+        links: [{ label: 'YouTube 開球影片', url: 'https://youtu.be/IXxFyN4oVQc?si=4qqprotbyU--7nGF' }],
+        theme: 'yellow'
+      },
+
+      // 6月
+      {
+        id: 13, month: 6, monthLabel: '6月',
+        category: 'CM・廣告', type: 'video',
+        platform: 'やかんの麦茶 CM',
+        title: 'CM　やかんの麦茶「もうひとつのクレヨンしんちゃん やかんの家族だゾ！」 シーズン2 第3話',
+        summary: '出演「やかんの麦茶」話題廣告企劃第二季第３話，長大成人的酢乙女愛(25歲)登場。',
+        detailNote: '「もうひとつのクレヨンしんちゃん やかんの家族だゾ！」シーズン2 第３話。本集描寫了長大成人的酢乙女愛(25歲)與保鑣黑磯首次登場，並刻劃了她對新之助始終如一的單戀模樣。在輕鬆明快的短劇氛圍中，為夏季飲品廣告增添滿滿親切感與話題度。',
+        links: [
+          { label: '活動官方網站', url: 'https://c.cocacola.co.jp/yakan/special/' },
+          { label: '第二季第３話Making', url: 'https://youtu.be/3IOAYGawhI8?si=UzkM_hzris36Z9yd' }
+        ],
+        previewVideoUrl: 'https://youtu.be/UfoLriNfQwM?si=56P4BeXncjY0Oq69',
+        theme: 'blue'
+      },
+      {
+        id: 14, month: 6, monthLabel: '6月',
+        category: '綜藝・活動', type: 'video',
+        platform: 'NHK Eテレ',
+        title: 'トーク番組　Eテレ「わたしの日々が、言葉になるまで」6月メンバー',
+        summary: '擔任　NHK Eテレ 談話節目《わたしの日々が、言葉になるまで》6 月嘉賓，細細品味日常語言。',
+        detailNote: '以 6 月份嘉賓身分參與《わたしの日々が、言葉になるまで》。在安靜舒服的對談空間裡，將日常瑣事轉化為富有共鳴的文字與句子。',
+        links: [{ label: 'NHK Eテレ 公式 X', url: 'https://x.com/nhk_Etele/status/2065011197066588436?s=20' }],
+        bgImage: [
+          'https://pbs.twimg.com/media/HKhkvSQbIAACGm_?format=jpg',
+          'https://pbs.twimg.com/media/HLz-NxzbQAAsgrr?format=jpg'
+        ],
+        theme: 'yellow'
+      },
+      {
+        id: 15, month: 6, monthLabel: '6月',
+        category: '雜誌・專訪', type: 'print',
+        platform: '25ansウエディング',
+        title: '雑誌　「25ansウエディング 2026 Summer & Autumn」',
+        summary: '登上《25ansウエディング 2026 Summer & Autumn》，演繹優雅清透的夏秋婚紗造型。',
+        detailNote: '在《25ansウエディング 2026 Summer & Autumn》特輯中，以柔和光影與精緻禮服造型亮相，展現成熟而純淨的視覺美感。',
+        links: [{ label: '雜誌詳細頁面', url: 'https://hmc.hearst.co.jp/books/vcwd_202608swmay/detail' }],
+        bgImage: 'https://hmc.hearst.co.jp/cover/vcwd_202608swmay/1',
+        theme: 'blue'
+      },
+
+      // 7月
+      {
+        id: 16, month: 7, monthLabel: '7月',
+        category: '戲劇・電影', type: 'video',
+        platform: '電視劇',
+        title: 'ドラマ《告白-25年目の秘密-》',
+        summary: '出演懸疑氣息濃厚的電視劇《告白-25年目の秘密-》，挑戰層次豐富的情感張力。',
+        detailNote: '7 月檔戲劇作品《告白-25年目の秘密-》。圍繞時間與秘密展開的劇情脈絡，展現演員在不同類型作品中的可塑性與專注演出。',
+        links: [
+          { label: '公式X', url: 'https://x.com/kokuhaku_ntv?s=20' },
+          { label: '日本電視台官網', url: 'https://www.ntv.co.jp/kokuhaku/' }
+        ],
+        bgImage: [
+          'https://www.ntv.co.jp/kokuhaku/images/top/mv.jpg',
+          'https://pbs.twimg.com/media/HMuDJGgbUAA1-W4?format=jpg'
+        ],
+        theme: 'yellow'
+      },
+      {
+        id: 17, month: 7, monthLabel: '7月',
+        category: '廣播・聲音', type: 'audio',
+        platform: 'ニッポン放送',
+        title: 'ニッポン放送《久保史緒里のオールナイトニッポン》',
+        summary: '睽違八個月終於再次回到日本放送，以真摯幽默的聲音陪伴聽眾度過夏日深夜。',
+        detailNote: '僅此一晚的特別節目《久保史緒里のオールナイトニッポン》。透過麥克風分享畢業後的生活點滴以及變化，還包括久保史緒里一貫的「久保式」倒楣（遭遇各種意外或不幸）的吐槽，呈現最貼近人心的深夜廣播魅力。',
+        links: [{ label: '公式X頁面', url: 'https://x.com/Ann_Since1967/status/2076003614829785237?s=20' }],
+        bgImage: '',
+        audioUrl: 'https://drive.google.com/file/d/1k2cM6ZNODg5ZFW2hSl1yE0EipU5ypyR-/view?usp=sharing',
+        theme: 'blue'
+      },
+      {
+        id: 18, month: 7, monthLabel: '7月',
+        category: 'CM・廣告', type: 'video',
+        platform: '菓匠三全 CM',
+        title: 'CM　菓匠三全「私はいつも、ずんだ茶寮のずんだシェイク」2026篇',
+        summary: '出演菓匠三全 2026 年新版廣告，以清爽微笑推薦仙台經典風味毛豆奶昔。',
+        detailNote: '「私はいつも、ずんだ茶寮のずんだシェイク」2026 篇。明亮沁涼的色調與自然親切的演出，完整傳遞仙台代表性甜點的日常幸福感。',
+        links: [{ label: 'PR TIMES 新聞稿', url: 'https://prtimes.com/main/html/rd/p/000000128.000029663.html' }],
+        bgImage: 'https://prcdn.freetls.fastly.net/release_image/29663/128/29663-128-d1cd7bfa79611cad8aba541876a01510-3041x2150.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff',
+        theme: 'yellow'
+      },
+
+      // 8月
+      {
+        id: 38, month: 8, monthLabel: '8月',
+        category: 'CM・廣告', type: 'video',
+        platform: 'やかんの麦茶 CM',
+        title: 'CM　やかんの麦茶「もうひとつのクレヨンしんちゃん やかんの家族だゾ！」 シーズン2 第5話',
+        summary: '再度登場「やかんの麦茶」第二季第 5 話，為盛夏帶來輕鬆溫暖的家族短劇篇。',
+        detailNote: '「もうひとつのクレヨンしんちゃん やかんの家族だゾ！」シーズン2 第５話。承接前篇的溫馨世界觀，以輕快的互動演出持續吸引觀眾注目。',
+        links: [
+          { label: '活動官方網站', url: 'https://c.cocacola.co.jp/yakan/special/' },
+          { label: '第二季第５話Making', url: 'https://youtu.be/UG_suVryjHs?si=RhIrRnAAHlS5cPIL' }
+        ],
+        previewVideoUrl: 'https://youtu.be/B6T55QlnH8I?si=u4DyvmbDtewhnAIN',
+        theme: 'blue'
+      },
+      {
+        id: 20, month: 8, monthLabel: '8月',
+        category: '戲劇・電影', type: 'video',
+        platform: 'YouTube 期間限定配信',
+        title: '短編映画《世界は美しいと誰かが言った》 【YouTube期間限定配信】',
+        summary: '主演並於 YouTube 期間限定公開的短篇電影，以透明感十足的影像捕捉生活微光。',
+        detailNote: '短編映画《世界は美しいと誰かが言った》（YouTube 期間限定配信）。在精煉的篇幅裡，以溫柔節奏與細膩眼神演繹故事想傳達的希望感。',
+        links: [
+          { label: '短編電影官方頁面', url: 'https://www.taxiater.com/short-film/01' },
+          { label: 'YouTube 期間限定配信', url: 'https://youtu.be/rs4tkUf2oug?si=WH-9hRRX6G96yx7N' }
+        ],
+        theme: 'yellow'
+      },
+      {
+        id: 21, month: 8, monthLabel: '8月',
+        category: '廣播・聲音', type: 'audio',
+        platform: 'ニッポン放送',
+        title: 'ニッポン放送《TMEIC presents 畑芽育とFUN Time》',
+        summary: '作客日本放送《畑芽育とFUN Time》，主持人開場就情緒高漲地展開交流。',
+        detailNote: '畑芽育過去看到久保史緒里乃木坂46畢業演唱會的相關報導後大讚可愛，曾多次在節目上喊話想和這位可愛的女孩子聊天；後來兩人也在《やかんの麦茶》系列廣告共演結緣，最終促成這次連續兩週的廣播對談。',
+        links: [{ label: '08/31公式X貼文', url: 'https://x.com/hmfun1242/status/2094265503909036292?s=20' }],
+        bgImage: [
+          'https://pbs.twimg.com/media/HP6oCdlaAAEfyyk?format=jpg',
+          'https://pbs.twimg.com/media/HRGZQytbUAAmPsk?format=jpg'
+        ],
+        audioUrl: 'https://omny.fm/shows/hmfun/065',
+        theme: 'blue'
+      },
+
+      // 9月
+      {
+        id: 22, month: 9, monthLabel: '9月',
+        category: '雜誌・專訪', type: 'print',
+        platform: 'JA共済・朝日新聞デジタルマガジン',
+        title: '防災　JA共済・朝日新聞デジタルマガジン「助け合いの輪」小山薫堂x久保史緒里',
+        summary: '參與 JA 共濟與朝日新聞數位雜誌防災特別企劃，與小山薫堂進行「互助之輪」深度對談。',
+        detailNote: '防災特集「助け合いの輪」對談企劃（小山薫堂 x 久保史緒里）。以貼近日常的視角探討防災意識與彼此扶持的重要性，展現充滿溫度的社會關懷。',
+        links: [
+          { label: '朝日新聞專訪', url: 'https://www.asahi.com/and/human/article/16806646' },
+          { label: '精華片段(約15分鐘)', url: 'https://youtu.be/fZkspUBuepQ?si=T3jBR-m0ph8mcSGo' },
+          { label: '全篇對談(約43分鐘)', url: 'https://youtu.be/eFSl82VEJaY?si=xX-SknOPf7hoNAQ-' }
+        ],
+        previewVideoUrl: 'https://youtu.be/fZkspUBuepQ?si=T3jBR-m0ph8mcSGo',
+        bgImage: '',
+        theme: 'yellow'
+      },
+      {
+        id: 23, month: 9, monthLabel: '9月',
+        category: '雜誌・專訪', type: 'print',
+        platform: 'TV LIFE（テレビライフ）',
+        title: '雑誌　「TV LIFE （テレビライフ） 首都圏版 2026年9/18号」 インタビュー',
+        summary: '收錄於《TV LIFE 首都圏版 2026年9/18号》的專訪與寫真，分享秋季作品相關話題。',
+        detailNote: '《TV LIFE（テレビライフ）首都圏版 2026年9/18号》訪談單元。配合參演的秋季話題戲劇『告白 -25年目の秘密-』與活動節奏，暢談拍攝現場的心得與個人近況。',
+        links: [{ label: 'Fujisan 販售頁面', url: 'https://www.fujisan.co.jp/product/1747/b/2829878/' }],
+        bgImage: [
+          'https://img.fujisan.co.jp/images/products/backnumbers/2829878_o.jpg',
+          'https://im1.book.com.tw/image/getImage?i=https://www.books.com.tw/img/J03/013/97/J030139752_b_24.jpg&v=6aa7a20bk&w=655&h=609'
+        ],
+        theme: 'blue'
+      },
+      {
+        id: 37, month: 9, monthLabel: '9月',
+        category: '廣播・聲音', type: 'audio',
+        platform: 'ニッポン放送',
+        title: 'ニッポン放送《TMEIC presents 畑芽育とFUN Time》',
+        summary: '延續上一集兩人的交流，本集藉由久保的個人自介表來展開愉快對談。',
+        detailNote: '圍繞著久保的資料，從絕對保密MBTI的理由開始、互相交流了解彼此、到最後握手正式成為朋友，節奏明快的聊天氛圍與真誠互動讓聽眾感到溫馨又有趣。',
+        links: [{ label: '09/07公式X貼文', url: 'https://x.com/hmfun1242/status/2096808129757683811?s=20' }],
+        bgImage: [
+          'https://pbs.twimg.com/media/HRqb2AcaQAAZlyS?format=jpg',
+          'https://pbs.twimg.com/media/HRqb2Aba8AA5V4-?format=jpg'
+        ],
+        audioUrl: 'https://omny.fm/shows/hmfun/066',
+        theme: 'blue'
+      },
+      {
+        id: 24, month: 9, monthLabel: '9月',
+        category: '戲劇・電影', type: 'video',
+        platform: 'Amazon Prime Video',
+        title: 'ドラマ《M.I.S.S.I.O.N. 歌劇な潜入捜査官》　Amazon Prime Video',
+        summary: '於 Amazon Prime Video 上架的戲劇作品，以華麗又充滿戲劇性的潛入搜査題材亮相。',
+        detailNote: 'Amazon Prime Video 配信ドラマ《M.I.S.S.I.O.N. 歌劇な潜入捜査官》。融合舞台歌劇般的美學與緊湊的搜查設定，帶來耳目一新的觀劇體驗。',
+        links: [{ label: 'Prime Video 配信', url: 'https://www.primevideo.com/-/zh_TW/detail/0FVYEF9PY4IRX891OCNQTCLZXG?ref_=atv_dp_share_cu_r' }],
+        bgImage: [
+          'https://pbs.twimg.com/media/HSKYR6TXMAEcJ5S?format=jpg',
+          'https://pbs.twimg.com/media/HSUyU45W0AA26L1?format=jpg'
+        ],
+        theme: 'yellow'
+      },
+
+      // 10月
+      {
+        id: 25, month: 10, monthLabel: '10月',
+        category: '綜藝・活動', type: 'video',
+        platform: 'フジテレビ',
+        title: 'バラエティ　フジテレビ『全力！脱力タイムズ』 ゲスト',
+        summary: '以嘉賓身分登上富士電視台招牌綜藝『全力！脱力タイムズ』，挑戰一本正經的喜劇氛圍。',
+        detailNote: '『全力！脱力タイムズ』嘉賓出演。面對節目特有的荒誕新聞風格與突發橋段，以沉著可愛的反差表現創造許多有趣瞬間。',
+        links: [{ label: '節目公式 X 貼文', url: 'https://x.com/datsuryoku_cx/status/2113581522817282427?s=20' }],
+        bgImage: [
+          'https://pbs.twimg.com/media/HVTzL3tawAAHrJ8?format=jpg',
+          'https://pbs.twimg.com/media/HUjp4IcbIAA_BVI?format=jpg'
+        ],
+        theme: 'blue'
+      },
+      {
+        id: 26, month: 10, monthLabel: '10月',
+        category: '戲劇・電影', type: 'video',
+        platform: '電視劇',
+        title: 'ドラマ《南田南弁護士は天才肌》',
+        summary: '出演律政題材電視劇《南田南弁護士は天才肌》，在明快俐落的法庭節奏中展現演出實力。',
+        detailNote: '10 月戲劇作品《南田南弁護士は天才肌》。結合聰明機智的角色設定與法律主題，為秋季檔增添豐富看點。',
+        links: [
+          { label: '公式X', url: 'https://x.com/minamidaminami_' },
+          { label: '電視台官網', url: 'https://www.ktv.jp/minamidaminami/' }
+        ],
+        bgImage: [
+          'https://pbs.twimg.com/media/HSfljjJbEAACL7g?format=jpg',
+          'https://pbs.twimg.com/media/HUeja69bMAADWAN?format=jpg',
+          'https://pbs.twimg.com/media/HZc9r8jawAAwfB8?format=jpg'
+        ],
+        theme: 'yellow'
+      },
+      {
+        id: 27, month: 10, monthLabel: '10月',
+        category: '廣播・聲音', type: 'audio',
+        platform: 'ニッポン放送',
+        title: 'ニッポン放送《高橋文哉のオールナイトニッポンⅩ》',
+        summary: '作客日本放送《高橋文哉のオールナイトニッポンⅩ》，在深夜時段展開充滿笑聲的對談。',
+        detailNote: '參與《高橋文哉のオールナイトニッポンⅩ》節目播出。輕鬆自然的對談節奏與即時互動，展現廣播節目獨有的即時魅力。',
+        links: [{ label: '公式X貼文', url: 'https://x.com/fumiya__annx/status/2112575727090774303?s=20' }],
+        bgImage: [
+          'https://pbs.twimg.com/media/HVFP85Qa0AABpSf?format=jpg',
+          'https://pbs.twimg.com/media/HVFTCgmaYAAUdxv?format=jpg'
+        ],
+        audioUrl: 'https://www.youtube.com/live/TTSKDQsnbhU?si=hlls9cum9IT1sHnP',
+        theme: 'blue'
+      },
+      {
+        id: 28, month: 10, monthLabel: '10月',
+        category: '戲劇・電影', type: 'video',
+        platform: '電影',
+        title: '映画《恒星の向こう側》',
+        summary: '出演電影《恒星の向こう側》，在富有詩意與光影美感的銀幕世界中描繪情感羈絆。',
+        detailNote: '10 月份電影作品《恒星の向こう側》。以如同星光般綿長細膩的氛圍，在大銀幕上留下令人回味的靜謐餘韻。',
+        links: [
+          { label: '電影官方頁面', url: 'https://nakachikapictures.com/kosei-no-mukogawa' },
+          { label: '久保角色介紹', url: 'https://www.instagram.com/share/EBxRNaVkP' }
+        ],
+        bgImage: [
+          'https://pbs.twimg.com/media/HPo0RqpbcAAncXb?format=jpg',
+          'https://pbs.twimg.com/media/HXdpTZsbgAASWs4?format=jpg'
+        ],
+        theme: 'yellow'
+      },
+
+      // 11月
+      {
+        id: 29, month: 11, monthLabel: '11月',
+        category: 'YouTube・MV', type: 'video',
+        platform: 'YouTube「COCHO COCHO」',
+        title: 'YouTube　チャンネル「COCHO COCHO」久保史緒里さんがセラピストにお悩み相談！こんなときどうすればいいですか？',
+        summary: '在 YouTube 頻道「COCHO COCHO」向治療師傾訴煩惱，展開療癒又貼近生活的對話企劃。',
+        detailNote: '「COCHO COCHO」特別企劃影片，當觸碰到那顆赤誠純粹的心時，相信你的內心深處，也定會泛起一陣悸動。透過與孩子們的輕鬆對談，聊聊日常中的小煩惱與自我照顧的方法，氛圍溫暖放鬆。',
+        links: [{ label: 'YouTube 觀看影片', url: 'https://youtu.be/nSUzNG-uL_A?si=hQpzmwAXtTt5cOnm' }],
+        theme: 'blue'
+      },
+      {
+        id: 30, month: 11, monthLabel: '11月',
+        category: 'YouTube・MV', type: 'video',
+        platform: 'wacci OFFICIAL YouTube',
+        title: 'MV　wacci OFFICIAL YouTube CHANNEL 『御節介』、『天邪鬼』',
+        summary: '出演樂團 wacci 官方頻道兩支音樂錄影帶『御節介』與『天邪鬼』，用細膩演技詮釋歌詞情感。',
+        detailNote: '參與 wacci OFFICIAL YouTube CHANNEL 公開的『御節介』、『天邪鬼』MV 演出。以富有故事性的表情與畫面感，將兩首歌曲的情感層次完整具象化。',
+        links: [
+          { label: 'MV『御節介』', url: 'https://youtu.be/ELHQhlQy6z0?si=H8m9rsjlqkQumsKE' },
+          { label: 'MV『天邪鬼』', url: 'https://youtu.be/sjj3aOXLmFg?si=DuCsykWF3ZuGy-xB' }
+        ],
+        theme: 'yellow'
+      },
+      {
+        id: 31, month: 11, monthLabel: '11月',
+        category: 'CM・廣告', type: 'video',
+        platform: 'TRAIN TV / JR東日本',
+        title: 'CM　TRAIN TV『ココ食べ』JR東日本首都圏車内放映',
+        summary: '登上 JR 東日本首都圈電車車內媒體 TRAIN TV 節目廣告『ココ食べ』，陪伴通勤旅客的日常時光。',
+        detailNote: 'JR 東日本首都圈車內放映的『ココ食べ』企劃影像。以清爽親切的視覺與節奏，在移動途中為乘客帶來輕鬆愉快的氛圍。',
+        links: [
+          { label: '公式X貼文', url: 'https://x.com/traintv_pr/status/2120698093524119972?s=20' },
+          { label: '未公開動畫', url: 'https://ttv.jeki.co.jp/kokotabe/info/48/' }
+        ],
+        previewInstagramUrl: 'https://www.instagram.com/share/ES1gaKq9j',
+        bgImage: 'https://pbs.twimg.com/media/HYHxu2daUAAszk2?format=jpg',
+        theme: 'blue'
+      },
+
+      // 12月
+      {
+        id: 32, month: 12, monthLabel: '12月',
+        category: '戲劇・電影', type: 'video',
+        platform: 'Amazon Prime Video',
+        title: 'ドラマ《神のクイズ》　Amazon Prime Video',
+        summary: '於 Amazon Prime Video 播出的懸疑醫療戲劇《神のクイズ》，為 2026 年尾聲帶來精彩壓軸。',
+        detailNote: 'Amazon Prime Video 配信戲劇《神のクイズ》。緊湊的謎團與細膩的人物描寫，展現演員在一年歷練後的成熟表現。',
+        links: [{ label: 'Prime Video配信', url: 'https://www.amazon.co.jp/gp/video/detail/B0HL3Z33NW?ref_=atv_dp_share_cu_r' }],
+        bgImage: [
+          'https://pbs.twimg.com/media/HWZNgXUX0AAwI8s?format=jpg',
+          'https://pbs.twimg.com/media/HUJA-4NXoAAX1fi?format=jpg'
+        ],
+        theme: 'yellow'
+      },
+      {
+        id: 33, month: 12, monthLabel: '12月',
+        category: '雜誌・專訪', type: 'print',
+        platform: 'CDジャーナル',
+        title: '雑誌　「CDジャーナル2027冬号」 インタビュー',
+        summary: '接受《CDジャーナル2027冬号》專訪，回顧 2026 年整年度的作品軌跡與未來展望。',
+        detailNote: '收錄於《CDジャーナル2027冬号》的深度訪談內容。從音樂與影像工作的交會處出發，主要圍繞她作為女主角、並將於12月25日上映的恐怖電影《巨頭ｵ》，分享拍攝期間的幕後花絮、首次挑戰恐怖片的感想，以及她對演員事業的態度與想法。',
+        links: [
+          { label: '販售頁面', url: 'https://cdjwebshop.stores.jp/items/6afd16d32dff0d72f1b67624' },
+          { label: '公式X頁面', url: 'https://x.com/CDJournal_staff/status/2132766080246694329?s=20' }
+        ],
+        bgImage: 'https://pbs.twimg.com/media/HZkbbbobUAAMc5s?format=jpg',
+        theme: 'blue'
+      },
+      {
+        id: 34, month: 12, monthLabel: '12月',
+        category: '戲劇・電影', type: 'video',
+        platform: '電影',
+        title: '映画《巨頭ォ》',
+        summary: '出演話題電影《巨頭ォ》，挑戰充滿張力與獨特世界觀的大銀幕演出。',
+        detailNote: '12 月登場的電影作品《巨頭ォ》。在風格強烈的影像敘事中，展現不同以往的演技層次與存在感。',
+        links: [
+          { label: '電影官方網站', url: 'https://kyoto-o-movie.com/' },
+          { label: '公式X', url: 'https://x.com/kyoto_o_movie' }
+        ],
+        bgImage: [
+          'https://pbs.twimg.com/media/HQKAb4taQAAPDe9?format=jpg',
+          'https://pbs.twimg.com/media/HRmjEBabQAAdG20?format=jpg',
+          'https://pbs.twimg.com/media/HZdgo7kbkAA27ex?format=jpg'
+        ],
+        theme: 'yellow'
+      },
+      {
+        id: 35, month: 12, monthLabel: '12月',
+        category: '雜誌・專訪', type: 'print',
+        platform: 'ロト・ナンバーズ「超」的中法',
+        title: '雑誌　「ロト・ナンバーズ「超」的中法 2027年 2月号」',
+        summary: '登上封面作為本月女神，為 2026 年活動時間軸畫下豐富句點。',
+        detailNote: '收錄於《ロト・ナンバーズ「超」的中法 2027年 2月号》的跨界登場內容，展現多元且親切的活動面向。',
+        links: [{ label: '書籍詳細頁面', url: 'https://www.infos.inc/books/47919/' }],
+        bgImage: 'https://www.infos.inc/wp-content/uploads/2026/12/dac1ea9c0d51cbb0747c7ea19f740a10.jpg',
+        theme: 'blue'
+      },
+      {
+        id: 41, month: 12, monthLabel: '12月',
+        category: '綜藝・活動', type: 'video',
+        platform: 'フジテレビ',
+        title: 'バラエティ カンテレ・フジ系「土曜はナニする！？」ゲスト',
+        summary: '以嘉賓身分出場晨間直播的生活情報綜藝節目，提供觀眾等各種實用情報。',
+        detailNote: '為宣傳關西電視台/富士電視台週一晚間10點播出的電視劇《律師南田南是天才》（在劇中飾演朝日小春）而進行的現場演播室活動。',
+        links: [{ label: '節目公式 X 貼文', url: 'https://x.com/ktv_donani/status/2136606677453680758?s=20' }],
+        bgImage: [
+          'https://pbs.twimg.com/media/HabAcTsbMAASyqT?format=jpg',
+          'https://pbs.twimg.com/media/Haa-0SWbsAAtNO7?format=jpg'
+        ],
+        theme: 'blue'
+      }
+    ];
+
+    // App State & Constants
+    const CATEGORIES = ['全部', '公告', '戲劇・電影', 'CM・廣告', '廣播・聲音', 'YouTube・MV', '雜誌・專訪', '綜藝・活動'];
+    const ACTIVE_MONTHS = [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12];
+    let currentCategory = '全部';
+    let currentDetailId = null;
+    let lastViewedItemId = null;
+    let isAudioPlaying = false;
+
+    // Official Website Minimalist Category Tag Palette
+    function getCategoryStyle(category) {
+      const map = {
+        '公告': 'border-ink-900 bg-ink-100 text-ink-900',
+        '戲劇・電影': 'border-ink-300 bg-ink-900 text-white',
+        'CM・廣告': 'border-sand-200 bg-sand-100 text-sand-700',
+        '廣播・聲音': 'border-slateaccent-200 bg-slateaccent-100 text-slateaccent-700',
+        'YouTube・MV': 'border-ink-200 bg-white text-ink-700',
+        '雜誌・專訪': 'border-ink-200 bg-ink-50 text-ink-700',
+        '綜藝・活動': 'border-sand-200 bg-white text-sand-700',
+      };
+      return map[category] || 'border-ink-200 bg-ink-50 text-ink-700';
+    }
+
+    function getTypeLabel(type) {
+      if (type === 'audio') return 'AUDIO';
+      if (type === 'print') return 'MAGAZINE';
+      if (type === 'stage') return 'LIVE / EVENT';
+      return 'VIDEO';
+    }
+
+    function getTypeIconSVG(type, cls = 'h-3.5 w-3.5') {
+      if (type === 'audio') {
+        return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>`;
+      }
+      if (type === 'print') {
+        return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`;
+      }
+      if (type === 'stage') {
+        return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      }
+      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+    }
+
+    // Normalize bgImage (single URL string or array of URLs) into an array
+    function getBgImages(item) {
+      if (!item || !item.bgImage) return [];
+      if (Array.isArray(item.bgImage)) {
+        return item.bgImage.map((u) => (typeof u === 'string' ? u.trim() : '')).filter(Boolean);
+      }
+      if (typeof item.bgImage === 'string' && item.bgImage.trim() !== '') {
+        return [item.bgImage.trim()];
+      }
+      return [];
+    }
+
+    // Extract YouTube video ID from previewVideoUrl or an item's links
+    function getYouTubeId(item) {
+      if (!item) return null;
+      const ytRegex = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/;
+      if (item.previewVideoUrl) {
+        const m = item.previewVideoUrl.match(ytRegex);
+        if (m) return m[1];
+      }
+      if (!item.links) return null;
+      for (const lnk of item.links) {
+        if (!lnk.url) continue;
+        const m = lnk.url.match(ytRegex);
+        if (m) return m[1];
+      }
+      return null;
+    }
+
+    // Convert Google Drive sharing link to direct audio / preview iframe URLs
+    function parseAudioSource(url) {
+      if (!url || !url.trim()) return null;
+      const clean = url.trim();
+      const driveMatch = clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch) {
+        const fileId = driveMatch[1];
+        return {
+          isDrive: true,
+          directUrl: `https://drive.google.com/uc?export=download&id=${fileId}`,
+          embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+          originalUrl: clean
+        };
+      }
+      return {
+        isDrive: false,
+        directUrl: clean,
+        embedUrl: null,
+        originalUrl: clean
+      };
+    }
+
+    // Parse Instagram URL (canonical /reel/ or /p/ URLs can be embedded)
+    function parseInstagramSource(url) {
+      if (!url || !url.trim()) return null;
+      const clean = url.trim();
+      const match = clean.match(/instagram\.com\/(p|reel|tv)\/([a-zA-Z0-9_-]+)/);
+      if (match) {
+        return {
+          embedUrl: `https://www.instagram.com/${match[1]}/${match[2]}/embed/`,
+          originalUrl: clean
+        };
+      }
+      return {
+        embedUrl: null,
+        originalUrl: clean
+      };
+    }
+
+    let previewFrameTimer = null;
+    let detailFrameTimer = null;
+    let previewAudioCtx = null;
+    let previewAudioTimer = null;
+    let activeAudioEl = null;
+
+    function stopDetailFrameSlideshow() {
+      if (detailFrameTimer) {
+        clearInterval(detailFrameTimer);
+        detailFrameTimer = null;
+      }
+    }
+
+    function startDetailFrameSlideshow(ytIdOrFrames) {
+      stopDetailFrameSlideshow();
+      const frames = Array.isArray(ytIdOrFrames)
+        ? ytIdOrFrames
+        : [
+            `https://img.youtube.com/vi/${ytIdOrFrames}/hqdefault.jpg`,
+            `https://img.youtube.com/vi/${ytIdOrFrames}/1.jpg`,
+            `https://img.youtube.com/vi/${ytIdOrFrames}/2.jpg`,
+            `https://img.youtube.com/vi/${ytIdOrFrames}/3.jpg`
+          ];
+      if (frames.length <= 1) return;
+      let idx = 0;
+      detailFrameTimer = setInterval(() => {
+        const imgEl = document.getElementById('detail-yt-frame');
+        const barEl = document.getElementById('detail-yt-progress');
+        if (!imgEl) {
+          stopDetailFrameSlideshow();
+          return;
+        }
+        idx = (idx + 1) % frames.length;
+        imgEl.style.opacity = '0.65';
+        setTimeout(() => {
+          imgEl.src = frames[idx];
+          imgEl.style.opacity = '1';
+        }, 140);
+        if (barEl) {
+          barEl.style.width = `${((idx + 1) / frames.length) * 100}%`;
+        }
+      }, 2200);
+    }
+
+    function stopHoverFrameSlideshow() {
+      if (previewFrameTimer) {
+        clearInterval(previewFrameTimer);
+        previewFrameTimer = null;
+      }
+    }
+
+    function startHoverFrameSlideshow(ytIdOrFrames) {
+      stopHoverFrameSlideshow();
+      const frames = Array.isArray(ytIdOrFrames)
+        ? ytIdOrFrames
+        : [
+            `https://img.youtube.com/vi/${ytIdOrFrames}/hqdefault.jpg`,
+            `https://img.youtube.com/vi/${ytIdOrFrames}/1.jpg`,
+            `https://img.youtube.com/vi/${ytIdOrFrames}/2.jpg`,
+            `https://img.youtube.com/vi/${ytIdOrFrames}/3.jpg`
+          ];
+      if (frames.length <= 1) return;
+      let idx = 0;
+      previewFrameTimer = setInterval(() => {
+        const imgEl = previewEl.querySelector('img.yt-preview-frame');
+        const barEl = previewEl.querySelector('.yt-progress-bar');
+        if (!imgEl || !previewEl.classList.contains('visible')) {
+          stopHoverFrameSlideshow();
+          return;
+        }
+        idx = (idx + 1) % frames.length;
+        imgEl.style.opacity = '0.65';
+        setTimeout(() => {
+          imgEl.src = frames[idx];
+          imgEl.style.opacity = '1';
+        }, 140);
+        if (barEl) {
+          barEl.style.width = `${((idx + 1) / frames.length) * 100}%`;
+        }
+      }, 1800);
+    }
+
+    function playHoverAudioPreview(audioUrl) {
+      stopHoverAudioPreview();
+      const source = parseAudioSource(audioUrl);
+      if (source) {
+        try {
+          activeAudioEl = new Audio(source.directUrl);
+          activeAudioEl.volume = 0.7;
+          const playPromise = activeAudioEl.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.catch(() => {});
+          }
+          return true;
+        } catch (err) {}
+      }
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+        if (!previewAudioCtx) {
+          previewAudioCtx = new AudioCtx();
+        }
+        if (previewAudioCtx.state === 'suspended') {
+          previewAudioCtx.resume().catch(() => {});
+        }
+        const notes = [523.25, 659.25, 783.99, 659.25];
+        let step = 0;
+        const playNote = () => {
+          if (!previewAudioCtx || previewAudioCtx.state !== 'running') return;
+          const osc = previewAudioCtx.createOscillator();
+          const gain = previewAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[step % notes.length], previewAudioCtx.currentTime);
+          gain.gain.setValueAtTime(0.0001, previewAudioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.03, previewAudioCtx.currentTime + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, previewAudioCtx.currentTime + 0.75);
+          osc.connect(gain);
+          gain.connect(previewAudioCtx.destination);
+          osc.start();
+          osc.stop(previewAudioCtx.currentTime + 0.8);
+          step++;
+        };
+        playNote();
+        previewAudioTimer = setInterval(playNote, 900);
+        return previewAudioCtx.state === 'running';
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function stopHoverAudioPreview() {
+      if (activeAudioEl) {
+        try {
+          activeAudioEl.pause();
+          activeAudioEl.currentTime = 0;
+        } catch (err) {}
+        activeAudioEl = null;
+      }
+      if (previewAudioTimer) {
+        clearInterval(previewAudioTimer);
+        previewAudioTimer = null;
+      }
+    }
+
+    // Editorial Media Visuals (Official monochrome & ivory styling)
+    function buildMediaVisual(item, size = 'preview') {
+      const isLarge = size === 'detail';
+      const heightCls = isLarge ? 'h-56 sm:h-72' : 'h-40';
+      const ytId = getYouTubeId(item);
+
+      // YouTube thumbnail & multi-frame slideshow
+      if (ytId) {
+        const thumbUrl = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+        const watchUrl = `https://www.youtube.com/watch?v=${ytId}`;
+        if (isLarge) {
+          return `
+            <a
+              href="${watchUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative block aspect-video w-full overflow-hidden bg-ink-900 focus:outline-none"
+            >
+              <img
+                id="detail-yt-frame"
+                src="${thumbUrl}"
+                alt="${item.title}"
+                class="yt-preview-frame h-full w-full object-cover transition-opacity duration-300"
+                onerror="this.src='https://img.youtube.com/vi/${ytId}/mqdefault.jpg'"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/65 via-ink-900/15 to-ink-900/20"></div>
+              <div class="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-sm bg-ink-900/70 px-3 py-1 text-[9px] font-medium tracking-[0.2em] text-white backdrop-blur-sm">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-white"></span>
+                YOUTUBE 動態畫面預覽
+              </div>
+              <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3">
+                <div class="flex h-16 w-16 items-center justify-center rounded-full border border-white/80 bg-white/95 text-ink-900 shadow-lg transition-transform duration-300 group-hover:scale-105">
+                  <svg class="ml-1 h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </div>
+                <span class="rounded-sm bg-ink-900/75 px-4 py-1.5 text-[11px] font-medium tracking-[0.14em] text-white backdrop-blur-sm transition group-hover:bg-white group-hover:text-ink-900">
+                  前往 YouTube 觀看完整影片 ↗
+                </span>
+              </div>
+              <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-1 bg-white/25">
+                <div id="detail-yt-progress" class="h-full w-1/4 bg-white transition-all duration-700"></div>
+              </div>
+            </a>
+          `;
+        }
+        return `
+          <div class="relative ${heightCls} w-full overflow-hidden bg-ink-900">
+            <img
+              src="${thumbUrl}"
+              alt="${item.title}"
+              class="yt-preview-frame h-full w-full object-cover transition-opacity duration-300"
+              onerror="this.src='https://img.youtube.com/vi/${ytId}/mqdefault.jpg'"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/55 via-transparent to-ink-900/20"></div>
+            <div class="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-sm bg-ink-900/70 px-2 py-0.5 text-[9px] font-medium tracking-[0.16em] text-white backdrop-blur-sm">
+              <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-white"></span>
+              YOUTUBE 動態預覽
+            </div>
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink-900 shadow-md">
+                <svg class="ml-0.5 h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </div>
+            </div>
+            <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-1 bg-white/25">
+              <div class="yt-progress-bar h-full w-1/4 bg-white transition-all duration-700"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Instagram preview support
+      const bgImages = getBgImages(item);
+      const igSource = parseInstagramSource(item.previewInstagramUrl);
+      if (igSource) {
+        const hasBg = bgImages.length > 0;
+        if (isLarge && igSource.embedUrl) {
+          return `
+            <div class="relative flex w-full flex-col items-center justify-center bg-ink-50 p-4 sm:p-6">
+              <iframe
+                src="${igSource.embedUrl}"
+                class="h-[540px] w-full max-w-md rounded-sm border border-ink-200 bg-white shadow-soft"
+                frameborder="0"
+                scrolling="no"
+                allowtransparency="true"
+                title="${item.title} Instagram 預覽"
+              ></iframe>
+            </div>
+          `;
+        }
+        const bgLayer = hasBg
+          ? `<img src="${bgImages[0]}" alt="${item.title}" referrerpolicy="no-referrer" class="yt-preview-frame h-full w-full object-cover" onerror="this.style.display='none'" />
+             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/65 via-ink-900/20 to-ink-900/25"></div>`
+          : `<div class="pointer-events-none absolute inset-0 bg-ink-100"></div>`;
+        const wrapperOpen = isLarge
+          ? `<a href="${igSource.originalUrl}" target="_blank" rel="noopener noreferrer" class="group relative block ${heightCls} w-full overflow-hidden bg-ink-900 focus:outline-none">`
+          : `<div class="relative ${heightCls} w-full overflow-hidden bg-ink-900">`;
+        const wrapperClose = isLarge ? `</a>` : `</div>`;
+
+        return `
+          ${wrapperOpen}
+            ${bgLayer}
+            <div class="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-sm bg-ink-900/70 px-2.5 py-0.5 text-[9px] font-medium tracking-[0.16em] text-white backdrop-blur-sm">
+              <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-white"></span>
+              INSTAGRAM 影片預覽
+            </div>
+            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2.5">
+              <div class="flex ${isLarge ? 'h-16 w-16' : 'h-11 w-11'} items-center justify-center rounded-full border border-white/80 bg-white/95 text-ink-900 shadow-lg transition-transform duration-300 group-hover:scale-105">
+                <svg class="ml-0.5 ${isLarge ? 'h-7 w-7' : 'h-4 w-4'}" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </div>
+              ${isLarge ? `
+                <span class="rounded-sm bg-ink-900/75 px-4 py-1.5 text-[11px] font-medium tracking-[0.14em] text-white backdrop-blur-sm transition group-hover:bg-white group-hover:text-ink-900">
+                  前往 Instagram 觀看預覽影片 ↗
+                </span>
+              ` : ''}
+            </div>
+          ${wrapperClose}
+        `;
+      }
+
+      // Single or multi-image bgImage slideshow
+      if (bgImages.length > 0) {
+        const firstUrl = bgImages[0];
+        const isMulti = bgImages.length > 1;
+        const audioSrc = parseAudioSource(item.audioUrl);
+        return `
+          <div class="relative ${heightCls} w-full overflow-hidden bg-ink-50">
+            <img
+              ${isLarge ? 'id="detail-yt-frame"' : ''}
+              src="${firstUrl}"
+              alt="${item.title}"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="${isMulti ? 'yt-preview-frame ' : ''}h-full w-full ${isLarge ? 'object-contain p-4' : 'object-cover object-center'} transition-opacity duration-300"
+            />
+            <div style="display:none;" class="absolute inset-0 flex-col items-center justify-center gap-2 bg-ink-100 text-ink-500">
+              ${getTypeIconSVG(item.type, 'h-6 w-6 opacity-70')}
+              <span class="text-[10px] font-medium tracking-[0.16em] opacity-80">${item.platform}</span>
+            </div>
+            ${isMulti ? `
+              <div class="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-sm bg-ink-900/70 px-2 py-0.5 text-[9px] font-medium tracking-[0.14em] text-white backdrop-blur-sm">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-white"></span>
+                ${bgImages.length} 張輪播
+              </div>
+              <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-1 bg-ink-900/15">
+                <div ${isLarge ? 'id="detail-yt-progress"' : ''} class="${isLarge ? '' : 'yt-progress-bar '}h-full bg-ink-900 transition-all duration-700" style="width:${(1 / bgImages.length) * 100}%"></div>
+              </div>
+            ` : ''}
+            ${isLarge && audioSrc ? `
+              <a
+                href="${audioSrc.originalUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-sm border border-white/40 bg-ink-900/85 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.08em] text-white shadow-md backdrop-blur-sm transition hover:bg-ink-700"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                <span>前往收聽音檔</span>
+                <svg class="h-3 w-3 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+              </a>
+            ` : ''}
+            <div class="pointer-events-none absolute bottom-2 right-2 rounded-sm bg-ink-900/70 px-2.5 py-0.5 text-[9px] font-medium tracking-[0.14em] text-white backdrop-blur-sm">
+              ${item.category}
+            </div>
+          </div>
+        `;
+      }
+
+      if (item.type === 'audio') {
+        const audioSrc = parseAudioSource(item.audioUrl);
+        const bars = Array.from({ length: isLarge ? 20 : 14 }, (_, i) => {
+          const delay = (i * 0.09).toFixed(2);
+          const maxH = isLarge ? (28 + (i % 5) * 14) : (18 + (i % 4) * 10);
+          const barColor = i % 3 === 0 ? 'bg-ink-400' : 'bg-ink-900';
+          return `<span class="wave-bar w-1 rounded-sm ${barColor}" style="height:${maxH}px; animation-delay:${delay}s;"></span>`;
+        }).join('');
+
+        if (isLarge && audioSrc && audioSrc.isDrive) {
+          return `
+            <div class="relative flex ${heightCls} w-full flex-col items-center justify-center overflow-hidden bg-ink-50 px-4 dot-pattern-official">
+              <div class="mb-3 inline-flex items-center gap-1.5 rounded-sm border border-ink-200 bg-white px-3 py-1 text-[10px] font-medium tracking-[0.18em] text-ink-700">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-ink-900"></span>
+                AUDIO PLAYER · ${item.platform}
+              </div>
+              <iframe
+                src="${audioSrc.embedUrl}"
+                class="h-24 w-full max-w-xl rounded-sm border border-ink-200 bg-white shadow-soft sm:h-28"
+                allow="autoplay"
+                title="${item.title} 音訊試聽"
+              ></iframe>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="relative flex ${heightCls} w-full flex-col items-center justify-center overflow-hidden bg-ink-50 dot-pattern-official">
+            <div class="mb-3 inline-flex items-center gap-1.5 rounded-sm border border-ink-200 bg-white px-3 py-1 text-[10px] font-medium tracking-[0.18em] text-ink-700">
+              <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-ink-900"></span>
+              AUDIO PREVIEW · ${item.platform}
+            </div>
+            <div id="${isLarge ? 'detail-waveform' : ''}" class="flex h-16 items-end justify-center gap-1.5 ${isLarge && !isAudioPlaying ? 'wave-paused' : ''}">
+              ${bars}
+            </div>
+            ${isLarge ? (audioSrc ? `
+              <audio controls preload="none" src="${audioSrc.directUrl}" class="mt-5 w-11/12 max-w-md shadow-sm"></audio>
+            ` : `
+              <button type="button" id="detail-audio-toggle" class="mt-5 inline-flex items-center gap-2 rounded-sm border border-ink-900 bg-white px-5 py-2 text-[11px] font-medium tracking-[0.14em] text-ink-900 transition hover:bg-ink-900 hover:text-white">
+                <span id="audio-toggle-icon">▶</span>
+                <span id="audio-toggle-text">試聽預覽</span>
+              </button>
+            `) : `
+              <div class="mt-3 flex w-3/4 items-center gap-2">
+                <span class="preview-audio-status text-[9px] font-medium tracking-[0.1em] text-ink-700">自動試聽中</span>
+                <div class="h-0.5 flex-1 overflow-hidden bg-ink-200">
+                  <div class="h-full w-2/5 bg-ink-900"></div>
+                </div>
+                <span class="text-[9px] font-medium text-ink-400">${audioSrc ? 'MP3' : '0:30'}</span>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      if (item.type === 'print') {
+        return `
+          <div class="relative flex ${heightCls} w-full items-center justify-center overflow-hidden bg-ink-50 dot-pattern-official">
+            <div class="relative flex ${isLarge ? 'h-48 w-36 sm:h-56 sm:w-44' : 'h-32 w-24'} flex-col justify-between border border-ink-200 bg-white p-3.5 shadow-soft">
+              <div class="flex items-center justify-between border-b border-ink-200 pb-1.5">
+                <span class="text-[8px] font-medium tracking-[0.22em] text-ink-500">MAGAZINE</span>
+                <span class="h-1.5 w-1.5 rounded-full bg-ink-900"></span>
+              </div>
+              <div class="my-auto text-center">
+                <p class="text-[9px] font-normal tracking-[0.22em] text-ink-400">2026.${String(item.month).padStart(2, '0')}</p>
+                <p class="mt-1.5 font-serif ${isLarge ? 'text-sm' : 'text-[10px]'} font-medium tracking-[0.2em] text-ink-900">久保史緒里</p>
+                <div class="mx-auto mt-2 h-px w-8 bg-ink-300"></div>
+              </div>
+              <div class="space-y-1">
+                <div class="h-1 w-full bg-ink-100"></div>
+                <div class="h-1 w-2/3 bg-ink-200"></div>
+              </div>
+            </div>
+            <span class="absolute bottom-2.5 right-3 rounded-sm border border-ink-200 bg-white px-2.5 py-0.5 text-[9px] font-medium tracking-[0.16em] text-ink-500">
+              PRINT / INTERVIEW
+            </span>
+          </div>
+        `;
+      }
+
+      if (item.type === 'stage') {
+        return `
+          <div class="relative flex ${heightCls} w-full flex-col items-center justify-center overflow-hidden bg-sand-100/70 dot-pattern-official">
+            <div class="relative flex items-center gap-3.5 rounded-sm border border-sand-200 bg-white px-5 py-3.5 shadow-soft">
+              <div class="flex h-10 w-10 items-center justify-center border border-ink-200 bg-ink-50 text-ink-700">
+                ${getTypeIconSVG('stage', 'h-5 w-5')}
+              </div>
+              <div class="text-left">
+                <p class="text-[9px] font-medium tracking-[0.24em] text-sand-700">LIVE / EVENT</p>
+                <p class="mt-0.5 font-serif text-xs font-medium tracking-[0.1em] text-ink-900">2026年 ${item.monthLabel} 特別演出</p>
+              </div>
+            </div>
+            <span class="absolute bottom-2.5 right-3 rounded-sm border border-sand-200 bg-white px-2.5 py-0.5 text-[9px] font-medium tracking-[0.16em] text-sand-700">
+              STAGE
+            </span>
+          </div>
+        `;
+      }
+
+      // Default: Minimalist Editorial Video Frame
+      return `
+        <div class="relative flex ${heightCls} w-full items-center justify-center overflow-hidden bg-ink-100">
+          <div class="absolute inset-3 border border-ink-200 bg-white/40"></div>
+          <div class="absolute left-5 top-4 inline-flex items-center gap-1.5 rounded-sm border border-ink-200 bg-white px-2.5 py-0.5 text-[9px] font-medium tracking-[0.18em] text-ink-700">
+            <span class="h-1.5 w-1.5 rounded-full bg-ink-900"></span>
+            ${item.platform}
+          </div>
+          <div class="relative flex h-12 w-12 items-center justify-center rounded-full border border-ink-300 bg-white text-ink-900 shadow-soft">
+            <svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between text-[9px] font-medium tracking-[0.18em] text-ink-500">
+            <span>${item.category}</span>
+            <span class="border border-ink-200 bg-white px-1.5 py-0.5">HD PREVIEW</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render Category Filter Pills (Official monochrome inverted active state)
+    function renderFilters() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === currentCategory;
+        const cls = active
+          ? 'border-ink-900 bg-ink-900 text-white'
+          : 'border-ink-200 bg-white text-ink-500 hover:border-ink-700 hover:text-ink-900';
+        return `
+          <button
+            type="button"
+            data-category="${cat}"
+            class="filter-pill rounded-sm border px-3.5 py-1.5 text-[11px] font-medium tracking-[0.12em] transition ${cls}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentCategory = btn.getAttribute('data-category');
+          renderFilters();
+          renderTimeline();
+        });
+      });
+    }
+
+    // Render Month Quick Jump Navigation Bar
+    function renderMonthJump() {
+      const nav = document.getElementById('month-jump-bar');
+      if (!nav) return;
+
+      nav.innerHTML = ACTIVE_MONTHS.map((m) => `
+        <a
+          href="#month-${m}"
+          data-month="${m}"
+          class="month-jump-link shrink-0 px-3 py-1 font-serif text-[11px] font-medium tracking-[0.14em] text-ink-500 transition hover:text-ink-900"
+        >
+          ${m}月
+        </a>
+      `).join('');
+
+      nav.querySelectorAll('.month-jump-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const m = link.getAttribute('data-month');
+          let target = document.getElementById(`month-${m}`);
+          if (!target && currentCategory !== '全部') {
+            currentCategory = '全部';
+            renderFilters();
+            renderTimeline();
+            target = document.getElementById(`month-${m}`);
+          }
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    // External link buttons renderer
+    function renderLinkPills(links, compact = false) {
+      if (!links || !links.length) return '';
+      return links.map((lnk) => {
+        const cls = compact
+          ? 'inline-flex items-center gap-1 rounded-sm border border-ink-200 bg-ink-50 px-2 py-0.5 text-[10px] font-medium tracking-[0.04em] text-ink-700 transition hover:border-ink-900 hover:bg-ink-900 hover:text-white'
+          : 'inline-flex items-center gap-2 rounded-sm border border-ink-900 bg-white px-4 py-2 text-xs font-medium tracking-[0.1em] text-ink-900 transition hover:bg-ink-900 hover:text-white';
+        return `
+          <a href="${lnk.url}" target="_blank" rel="noopener noreferrer" class="${cls}" onclick="event.stopPropagation();">
+            <span>${lnk.label}</span>
+            <svg class="${compact ? 'h-2.5 w-2.5' : 'h-3.5 w-3.5'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // Render Continuous Vertical Timeline
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      const emptyState = document.getElementById('empty-state');
+      const countBadge = document.getElementById('item-count-badge');
+
+      const filtered = currentCategory === '全部'
+        ? TIMELINE_DATA
+        : TIMELINE_DATA.filter((item) => item.category === currentCategory);
+
+      countBadge.textContent = `共 ${filtered.length} 項活動紀錄`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      const monthsPresent = ACTIVE_MONTHS.filter((m) => filtered.some((i) => i.month === m));
+      let globalIndex = 0;
+
+      const centerLine = `<div class="timeline-axis pointer-events-none absolute bottom-0 left-5 top-0 w-px md:left-1/2 md:-translate-x-1/2"></div>`;
+
+      const sectionsHTML = monthsPresent.map((m) => {
+        const monthItems = filtered.filter((i) => i.month === m);
+
+        const cardsHTML = monthItems.map((item) => {
+          const isLeft = globalIndex % 2 === 0;
+          globalIndex++;
+
+          return `
+            <div class="relative mb-7 grid grid-cols-1 md:grid-cols-2 md:gap-10">
+              <!-- Minimalist Node Dot -->
+              <span class="absolute left-5 top-6 z-10 h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-ink-900 bg-white ring-4 ring-white md:left-1/2"></span>
+
+              <!-- Card Wrapper (Alternating on Desktop) -->
+              <div class="pl-12 md:pl-0 ${isLeft ? 'md:col-start-1 md:pr-6 md:text-right' : 'md:col-start-2 md:pl-6 md:text-left'}">
+                <article
+                  data-id="${item.id}"
+                  class="timeline-card group cursor-pointer rounded-sm border border-ink-200 bg-white p-5 text-left shadow-soft hover:border-ink-700 hover:bg-ink-50/40 hover:shadow-hover"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-[10px] font-medium tracking-[0.06em] ${getCategoryStyle(item.category)}">
+                      ${getTypeIconSVG(item.type, 'h-3 w-3')}
+                      ${item.category}
+                    </span>
+                    <span class="text-[9px] font-medium tracking-[0.22em] text-ink-400">
+                      ${getTypeLabel(item.type)}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-3.5 text-sm font-medium leading-relaxed text-ink-900 transition-colors group-hover:text-ink-700 sm:text-[15px]">
+                    ${item.title}
+                  </h3>
+
+                  ${item.links && item.links.length ? `
+                    <div class="mt-3.5 flex flex-wrap gap-1.5">
+                      ${renderLinkPills(item.links, true)}
+                    </div>
+                  ` : ''}
+
+                  <div class="mt-3.5 flex items-center justify-between border-t border-ink-100 pt-2.5 text-[11px] text-ink-400">
+                    <span class="truncate pr-2">${item.platform}</span>
+                    <div class="flex shrink-0 items-center gap-2">
+                      <button
+                        type="button"
+                        data-peek-id="${item.id}"
+                        class="mobile-peek-btn rounded-sm border border-ink-200 bg-white px-2.5 py-0.5 text-[10px] font-medium tracking-wider text-ink-700 lg:hidden"
+                      >
+                        預覽
+                      </button>
+                      <span class="font-medium tracking-[0.08em] text-ink-700 transition-transform group-hover:translate-x-0.5">
+                        詳情 →
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div id="month-${m}" class="relative mb-14 scroll-mt-24">
+            <!-- Official Editorial Month Marker -->
+            <div class="relative z-10 mb-9 flex items-center md:justify-center">
+              <div class="ml-0 inline-flex h-10 min-w-[96px] items-center justify-center rounded-sm border border-ink-900 bg-white px-5 font-serif text-sm font-medium tracking-[0.24em] text-ink-900">
+                ${String(m).padStart(2, '0')}月
+              </div>
+            </div>
+            ${cardsHTML}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = centerLine + sectionsHTML;
+
+      // Attach Desktop Hover & Click Events
+      container.querySelectorAll('.timeline-card').forEach((card) => {
+        const id = Number(card.getAttribute('data-id'));
+        const item = TIMELINE_DATA.find((i) => i.id === id);
+
+        card.addEventListener('mouseenter', () => showHoverPreview(card, item));
+        card.addEventListener('mouseleave', () => hideHoverPreview());
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.mobile-peek-btn')) return;
+          hideHoverPreview();
+          openDetail(id);
+        });
+      });
+
+      // Attach Mobile Peek Button Events
+      container.querySelectorAll('.mobile-peek-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = Number(btn.getAttribute('data-peek-id'));
+          const item = TIMELINE_DATA.find((i) => i.id === id);
+          openMobilePeek(item);
+        });
+      });
+    }
+
+    // Desktop Floating Hover Preview Logic (Pure preview only)
+    const previewEl = document.getElementById('hover-preview');
+
+    function showHoverPreview(cardEl, item) {
+      if (window.innerWidth < 1024) return;
+      previewEl.innerHTML = `
+        ${buildMediaVisual(item, 'preview')}
+        <div class="p-4">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="rounded-sm border px-2 py-0.5 text-[10px] font-medium tracking-[0.06em] ${getCategoryStyle(item.category)}">
+              ${item.monthLabel} · ${item.category}
+            </span>
+          </div>
+          <p class="line-clamp-2 text-xs font-medium leading-snug text-ink-900">${item.title}</p>
+          <p class="mt-2 line-clamp-3 text-[11px] leading-relaxed text-ink-500">${item.summary}</p>
+        </div>
+      `;
+
+      const ytId = getYouTubeId(item);
+      const bgImages = getBgImages(item);
+      if (ytId) {
+        stopHoverAudioPreview();
+        startHoverFrameSlideshow(ytId);
+      } else if (bgImages.length > 1) {
+        stopHoverAudioPreview();
+        startHoverFrameSlideshow(bgImages);
+      } else if (item.type === 'audio' && bgImages.length === 0) {
+        stopHoverFrameSlideshow();
+        const playing = playHoverAudioPreview(item.audioUrl);
+        const statusEl = previewEl.querySelector('.preview-audio-status');
+        if (statusEl && !playing && !parseAudioSource(item.audioUrl)) {
+          statusEl.textContent = '點擊頁面啟用試聽';
+        }
+      } else {
+        stopHoverFrameSlideshow();
+        stopHoverAudioPreview();
+      }
+
+      const rect = cardEl.getBoundingClientRect();
+      const previewW = 320;
+      const previewH = 310;
+      const gap = 18;
+
+      let left = rect.right + gap;
+      if (left + previewW > window.innerWidth - 16) {
+        left = rect.left - previewW - gap;
+      }
+      if (left < 16) {
+        left = Math.max(16, (window.innerWidth - previewW) / 2);
+      }
+
+      let top = rect.top - 10;
+      if (top + previewH > window.innerHeight - 16) {
+        top = window.innerHeight - previewH - 16;
+      }
+      if (top < 72) top = 72;
+
+      previewEl.style.left = `${left}px`;
+      previewEl.style.top = `${top}px`;
+      previewEl.classList.remove('hidden-state');
+      previewEl.classList.add('visible');
+    }
+
+    function hideHoverPreview() {
+      stopHoverFrameSlideshow();
+      stopHoverAudioPreview();
+      previewEl.classList.remove('visible');
+      previewEl.classList.add('hidden-state');
+      previewEl.innerHTML = '';
+    }
+
+    // Immediately stop and unload any playing audio/iframe inside detail view
+    function stopDetailMedia() {
+      const detailView = document.getElementById('detail-view');
+      if (!detailView) return;
+      detailView.querySelectorAll('audio, video').forEach((el) => {
+        try {
+          el.pause();
+          el.currentTime = 0;
+          el.removeAttribute('src');
+          el.load();
+        } catch (err) {}
+      });
+      detailView.querySelectorAll('iframe').forEach((iframe) => {
+        try {
+          iframe.src = 'about:blank';
+        } catch (err) {}
+      });
+      detailView.innerHTML = '';
+    }
+
+    // Mobile Bottom Peek Drawer Logic
+    const mobileBackdrop = document.getElementById('mobile-peek-backdrop');
+    const mobileSheet = document.getElementById('mobile-peek-sheet');
+
+    function openMobilePeek(item) {
+      mobileSheet.innerHTML = `
+        <div class="mx-auto mb-3.5 h-1 w-10 rounded-full bg-ink-200"></div>
+        <div class="overflow-hidden rounded-sm border border-ink-200">
+          ${buildMediaVisual(item, 'preview')}
+        </div>
+        <div class="mt-4">
+          <span class="inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-[10px] font-medium ${getCategoryStyle(item.category)}">
+            ${item.monthLabel} · ${item.category}
+          </span>
+          <h3 class="mt-2.5 text-sm font-medium leading-relaxed text-ink-900">${item.title}</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-500">${item.summary}</p>
+          ${item.links && item.links.length ? `
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${renderLinkPills(item.links, true)}
+            </div>
+          ` : ''}
+          <div class="mt-5 flex items-center gap-2">
+            <button type="button" id="mobile-peek-close" class="w-1/3 rounded-sm border border-ink-200 bg-white py-2.5 text-xs font-medium tracking-wider text-ink-700">
+              關閉
+            </button>
+            <button type="button" id="mobile-peek-detail" class="w-2/3 rounded-sm border border-ink-900 bg-ink-900 py-2.5 text-xs font-medium tracking-[0.12em] text-white transition hover:bg-ink-700">
+              前往詳細介紹 →
+            </button>
+          </div>
+        </div>
+      `;
+      mobileBackdrop.classList.remove('hidden');
+
+      document.getElementById('mobile-peek-close').addEventListener('click', closeMobilePeek);
+      document.getElementById('mobile-peek-detail').addEventListener('click', () => {
+        closeMobilePeek();
+        openDetail(item.id);
+      });
+    }
+
+    function closeMobilePeek() {
+      mobileBackdrop.classList.add('hidden');
+    }
+    mobileBackdrop.addEventListener('click', (e) => {
+      if (e.target === mobileBackdrop) closeMobilePeek();
+    });
+
+    // Open Detail View
+    function openDetail(id, pushHash = true) {
+      const idx = TIMELINE_DATA.findIndex((i) => i.id === id);
+      if (idx === -1) return;
+      const item = TIMELINE_DATA[idx];
+      const prevItem = idx > 0 ? TIMELINE_DATA[idx - 1] : null;
+      const nextItem = idx < TIMELINE_DATA.length - 1 ? TIMELINE_DATA[idx + 1] : null;
+
+      currentDetailId = id;
+      lastViewedItemId = id;
+      isAudioPlaying = false;
+      stopDetailFrameSlideshow();
+      stopDetailMedia();
+
+      if (pushHash) {
+        window.location.hash = `item-${id}`;
+      }
+
+      document.getElementById('timeline-view').classList.add('hidden');
+      const detailView = document.getElementById('detail-view');
+      detailView.classList.remove('hidden');
+      detailView.classList.add('animate-view');
+      document.getElementById('header-back-btn').classList.remove('hidden');
+      document.getElementById('header-back-btn').classList.add('inline-flex');
+
+      detailView.innerHTML = `
+        <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+          <!-- Back Button -->
+          <button type="button" id="detail-back-btn" class="mb-6 inline-flex items-center gap-2 rounded-sm border border-ink-200 bg-white px-4 py-1.5 text-[11px] font-medium tracking-[0.12em] text-ink-700 transition hover:border-ink-900 hover:bg-ink-900 hover:text-white">
+            <span>←</span> 返回 2026 時間軸
+          </button>
+
+          <!-- Main Card -->
+          <article class="overflow-hidden rounded-sm border border-ink-200 bg-white shadow-soft">
+            ${buildMediaVisual(item, 'detail')}
+
+            <div class="p-6 sm:p-10">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-sm border border-ink-200 bg-ink-50 px-3 py-1 font-serif text-xs font-medium tracking-[0.12em] text-ink-700">
+                  2026年 ${item.monthLabel}
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-sm border px-3 py-1 text-xs font-medium tracking-[0.06em] ${getCategoryStyle(item.category)}">
+                  ${getTypeIconSVG(item.type, 'h-3.5 w-3.5')}
+                  ${item.category}
+                </span>
+              </div>
+
+              <h1 class="mt-5 font-serif text-xl font-medium leading-relaxed tracking-[0.04em] text-ink-900 sm:text-2xl">
+                ${item.title}
+              </h1>
+
+              <!-- Metadata Grid -->
+              <div class="mt-7 grid grid-cols-1 gap-4 border-y border-ink-200 bg-ink-50/70 p-4 sm:grid-cols-3">
+                <div>
+                  <p class="text-[9px] font-medium tracking-[0.24em] text-ink-400">年份與月份</p>
+                  <p class="mt-1 text-sm font-medium text-ink-900">2026 年 ${item.monthLabel}</p>
+                </div>
+                <div>
+                  <p class="text-[9px] font-medium tracking-[0.24em] text-ink-400">活動類別</p>
+                  <p class="mt-1 text-sm font-medium text-ink-900">${item.category}</p>
+                </div>
+                <div>
+                  <p class="text-[9px] font-medium tracking-[0.24em] text-ink-400">媒體 / 平台</p>
+                  <p class="mt-1 text-sm font-medium text-ink-900">${item.platform}</p>
+                </div>
+              </div>
+
+              <!-- Editorial Description -->
+              <div class="mt-8">
+                <h2 class="flex items-center gap-2 text-[11px] font-medium tracking-[0.26em] text-ink-500">
+                  <span class="h-px w-4 bg-ink-400"></span>
+                  活動簡介 / OVERVIEW
+                </h2>
+                <p class="mt-3.5 text-sm leading-8 text-ink-700 sm:text-[15px]">
+                  ${item.summary}
+                </p>
+                <p class="mt-3 text-sm leading-8 text-ink-700 sm:text-[15px]">
+                  ${item.detailNote}
+                </p>
+              </div>
+
+              ${item.links && item.links.length ? `
+                <!-- Official External Links -->
+                <div class="mt-8 border-t border-ink-200 pt-6">
+                  <h2 class="flex items-center gap-2 text-[11px] font-medium tracking-[0.26em] text-ink-500">
+                    <span class="h-px w-4 bg-ink-400"></span>
+                    相關連結 / OFFICIAL LINKS
+                  </h2>
+                  <div class="mt-4 flex flex-wrap gap-2.5">
+                    ${renderLinkPills(item.links, false)}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+
+          <!-- Prev / Next Navigation -->
+          <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            ${prevItem ? `
+              <button type="button" data-nav-id="${prevItem.id}" class="detail-nav-btn flex flex-col items-start rounded-sm border border-ink-200 bg-white p-4 text-left transition hover:border-ink-900 hover:bg-ink-50">
+                <span class="text-[10px] font-medium tracking-[0.16em] text-ink-500">← 上一個活動 (${prevItem.monthLabel})</span>
+                <span class="mt-1.5 line-clamp-1 text-xs font-medium text-ink-900">${prevItem.title}</span>
+              </button>
+            ` : `<div></div>`}
+            ${nextItem ? `
+              <button type="button" data-nav-id="${nextItem.id}" class="detail-nav-btn flex flex-col items-end rounded-sm border border-ink-200 bg-white p-4 text-right transition hover:border-ink-900 hover:bg-ink-50">
+                <span class="text-[10px] font-medium tracking-[0.16em] text-ink-500">下一個活動 (${nextItem.monthLabel}) →</span>
+                <span class="mt-1.5 line-clamp-1 text-xs font-medium text-ink-900">${nextItem.title}</span>
+              </button>
+            ` : `<div></div>`}
+          </div>
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Start dynamic YouTube storyboard or multi-image slideshow on detail view
+      const ytId = getYouTubeId(item);
+      const bgImages = getBgImages(item);
+      if (ytId) {
+        startDetailFrameSlideshow(ytId);
+      } else if (bgImages.length > 1) {
+        startDetailFrameSlideshow(bgImages);
+      }
+
+      document.getElementById('detail-back-btn').addEventListener('click', () => showTimelineView(false));
+      detailView.querySelectorAll('.detail-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openDetail(Number(btn.getAttribute('data-nav-id')));
+        });
+      });
+
+      const audioBtn = document.getElementById('detail-audio-toggle');
+      if (audioBtn) {
+        audioBtn.addEventListener('click', () => {
+          isAudioPlaying = !isAudioPlaying;
+          const wf = document.getElementById('detail-waveform');
+          const icon = document.getElementById('audio-toggle-icon');
+          const text = document.getElementById('audio-toggle-text');
+          if (isAudioPlaying) {
+            playHoverAudioPreview(item.audioUrl);
+            wf.classList.remove('wave-paused');
+            icon.textContent = '⏸';
+            text.textContent = '播放中（柔和試聽音軌）';
+          } else {
+            stopHoverAudioPreview();
+            wf.classList.add('wave-paused');
+            icon.textContent = '▶';
+            text.textContent = '試聽預覽';
+          }
+        });
+      }
+    }
+
+    function showTimelineView(scrollToTop = false) {
+      stopHoverAudioPreview();
+      stopDetailFrameSlideshow();
+      stopDetailMedia();
+      const targetId = lastViewedItemId || currentDetailId;
+      currentDetailId = null;
+      if (window.location.hash.startsWith('#item-')) {
+        try {
+          window.location.hash = 'timeline';
+        } catch (err) {}
+      }
+      document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('timeline-view').classList.remove('hidden');
+      document.getElementById('header-back-btn').classList.add('hidden');
+      document.getElementById('header-back-btn').classList.remove('inline-flex');
+
+      if (!scrollToTop && targetId !== null) {
+        requestAnimationFrame(() => {
+          const targetCard = document.querySelector(`.timeline-card[data-id="${targetId}"]`);
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetCard.classList.add('ring-2', 'ring-ink-900');
+            setTimeout(() => {
+              targetCard.classList.remove('ring-2', 'ring-ink-900');
+            }, 1400);
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Header back button & brand link
+    document.getElementById('header-back-btn').addEventListener('click', () => showTimelineView(false));
+    document.getElementById('brand-home').addEventListener('click', (e) => {
+      e.preventDefault();
+      showTimelineView(true);
+    });
+    document.getElementById('reset-filter-btn').addEventListener('click', () => {
+      currentCategory = '全部';
+      renderFilters();
+      renderTimeline();
+    });
+
+    // Browser back/forward hash routing
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash;
+      if (h.startsWith('#item-')) {
+        const id = Number(h.replace('#item-', ''));
+        if (!Number.isNaN(id)) openDetail(id, false);
+      } else if (currentDetailId !== null) {
+        showTimelineView(false);
+      }
+    });
+
+    // Initial Boot
+    renderFilters();
+    renderMonthJump();
+    renderTimeline();
+
+    if (window.location.hash.startsWith('#item-')) {
+      const id = Number(window.location.hash.replace('#item-', ''));
+      if (!Number.isNaN(id)) openDetail(id, false);
+    }
+  </script>
 </body>
 </html>
